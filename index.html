@@ -53,7 +53,7 @@
             color: var(--gray-800);
             line-height: 1.6;
             overflow-x: hidden;
-            padding-top: 72px; /* отступ для фиксированного хедера */
+            padding-top: 72px;
         }
 
         a {
@@ -185,6 +185,19 @@
             transform: translateY(-2px);
         }
 
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
         /* ===== ШАПКА ===== */
         .header {
             position: fixed;
@@ -230,6 +243,7 @@
             display: flex;
             align-items: center;
             gap: 4px;
+            flex-wrap: wrap;
         }
         .nav a {
             color: rgba(255, 255, 255, 0.75);
@@ -239,6 +253,7 @@
             border-radius: 100px;
             transition: var(--transition);
             position: relative;
+            white-space: nowrap;
         }
         .nav a:hover,
         .nav a.active {
@@ -261,6 +276,21 @@
         }
         .nav a.active .indicator {
             display: block;
+        }
+
+        .nav-auth {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 8px;
+        }
+        .nav-auth .user-greeting {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            background: rgba(201, 168, 76, 0.12);
+            border-radius: 100px;
         }
 
         .hamburger {
@@ -781,6 +811,198 @@
             justify-content: center;
         }
 
+        /* ===== АВТОРИЗАЦИЯ И РЕГИСТРАЦИЯ ===== */
+        .auth-wrap {
+            max-width: 480px;
+            margin: 40px auto 0;
+            background: var(--white);
+            padding: 40px 36px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+        .auth-wrap .form-group {
+            margin-bottom: 20px;
+        }
+        .auth-wrap label {
+            display: block;
+            font-weight: 600;
+            color: var(--blue-dark);
+            margin-bottom: 6px;
+        }
+        .auth-wrap input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--gray-100);
+        }
+        .auth-wrap input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.1);
+        }
+        .auth-wrap .btn-primary {
+            width: 100%;
+            justify-content: center;
+        }
+        .auth-wrap .auth-error {
+            color: #c0392b;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            text-align: center;
+            display: none;
+        }
+        .auth-wrap .auth-error.show {
+            display: block;
+        }
+        .auth-wrap .auth-link {
+            text-align: center;
+            margin-top: 16px;
+            color: var(--gray-600);
+        }
+        .auth-wrap .auth-link a {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ===== ЛИЧНЫЙ КАБИНЕТ (ДАШБОРД) ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 40px;
+        }
+        .dashboard-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .dashboard-card h3 {
+            font-size: 1.4rem;
+            color: var(--blue-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .dashboard-card h3 .icon {
+            color: var(--gold);
+        }
+        .balance-display {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin: 16px 0;
+        }
+        .balance-display small {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            font-weight: 400;
+        }
+        .transfer-form .form-group {
+            margin-bottom: 16px;
+        }
+        .transfer-form label {
+            display: block;
+            font-weight: 600;
+            color: var(--blue-dark);
+            margin-bottom: 4px;
+        }
+        .transfer-form input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--gray-100);
+        }
+        .transfer-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.1);
+        }
+        .transfer-form .btn-primary {
+            width: 100%;
+            justify-content: center;
+            margin-top: 8px;
+        }
+        .transfer-message {
+            margin-top: 12px;
+            font-weight: 600;
+            display: none;
+        }
+        .transfer-message.success {
+            color: #2a8a5a;
+            display: block;
+        }
+        .transfer-message.error {
+            color: #c0392b;
+            display: block;
+        }
+
+        .transaction-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+        .transaction-item .details {
+            display: flex;
+            flex-direction: column;
+        }
+        .transaction-item .details .desc {
+            font-weight: 600;
+            color: var(--blue-dark);
+        }
+        .transaction-item .details .date {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+        .transaction-item .amount {
+            font-weight: 700;
+        }
+        .transaction-item .amount.positive {
+            color: #2a8a5a;
+        }
+        .transaction-item .amount.negative {
+            color: #c0392b;
+        }
+        .no-transactions {
+            color: var(--gray-600);
+            text-align: center;
+            padding: 20px 0;
+        }
+        .topup-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--blue-primary);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-top: 12px;
+        }
+        .topup-btn:hover {
+            background: var(--blue-light);
+            transform: translateY(-2px);
+        }
+
         /* ===== ФУТЕР ===== */
         .footer {
             background: var(--blue-dark);
@@ -906,6 +1128,9 @@
             .footer-grid {
                 grid-template-columns: 1fr 1fr;
             }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 768px) {
@@ -928,6 +1153,13 @@
                 padding: 12px 16px;
                 width: 100%;
             }
+            .nav-auth {
+                flex-direction: column;
+                width: 100%;
+                margin-left: 0;
+                margin-top: 8px;
+                align-items: stretch;
+            }
             .hamburger {
                 display: flex;
             }
@@ -947,6 +1179,9 @@
             }
             .section {
                 padding: 60px 0;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -970,12 +1205,13 @@
                 grid-template-columns: 1fr 1fr;
             }
             .contact-form,
-            .calculator-wrap {
+            .calculator-wrap,
+            .auth-wrap,
+            .dashboard-card {
                 padding: 24px 18px;
             }
         }
 
-        /* Вспомогательные классы */
         .text-center {
             text-align: center;
         }
@@ -999,6 +1235,10 @@
                 <a href="#" data-page="services">Услуги <span class="indicator"></span></a>
                 <a href="#" data-page="calculator">Калькулятор <span class="indicator"></span></a>
                 <a href="#" data-page="contact">Контакты <span class="indicator"></span></a>
+                <!-- Динамические ссылки для входа/кабинета -->
+                <div class="nav-auth" id="navAuth">
+                    <!-- Будут вставлены JS -->
+                </div>
             </nav>
             <div class="hamburger" id="hamburger">
                 <span></span><span></span><span></span>
@@ -1012,23 +1252,24 @@
             <div class="container hero-grid">
                 <div class="hero-content">
                     <h1>Надёжный банк <br /><span class="gold">для ваших целей</span></h1>
-                    <p>Кредиты, вклады, ипотека и бизнес-счета — всё в одном месте. Станьте клиентом уже сегодня.</p>
+                    <p>Кредиты, вклады, ипотека, карты и переводы — всё в одном месте. Станьте клиентом уже сегодня.</p>
                     <div class="hero-actions">
                         <a href="#" class="btn-primary" data-page="services"><i class="fas fa-arrow-right"></i> Все услуги</a>
                         <a href="#" class="btn-gold-outline" data-page="calculator">Рассчитать кредит</a>
+                        <a href="#" class="btn-gold-outline" data-page="login" id="heroLoginBtn"><i class="fas fa-sign-in-alt"></i> Войти</a>
                     </div>
                 </div>
                 <div class="hero-stats">
                     <div class="stat">
-                        <div class="stat-number">12 400+</div>
+                        <div class="stat-number" id="statClients">12 400+</div>
                         <div class="stat-label">Клиентов</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number">48</div>
+                        <div class="stat-number" id="statOffices">48</div>
                         <div class="stat-label">Отделения</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number">₸ 8.2 млрд</div>
+                        <div class="stat-number" id="statAssets">₸ 8.2 млрд</div>
                         <div class="stat-label">Активы</div>
                     </div>
                 </div>
@@ -1202,6 +1443,21 @@
             <div class="section-tag">Продукты</div>
             <h2 class="section-title">Наши <span class="gold">услуги</span></h2>
             <div class="services-grid">
+                <!-- КАРТЫ -->
+                <div class="service-card">
+                    <div class="icon"><i class="fas fa-credit-card"></i></div>
+                    <h4>Дебетовые карты</h4>
+                    <p>Бесплатное обслуживание, кэшбэк до 10%, проценты на остаток до 7%. Выпуск за 5 минут.</p>
+                    <button class="btn-gold-outline" data-service="Дебетовые карты">Подробнее</button>
+                </div>
+                <div class="service-card">
+                    <div class="icon"><i class="fas fa-id-card"></i></div>
+                    <h4>Кредитные карты</h4>
+                    <p>Льготный период до 100 дней, лимит до 500 000 ₽, ставка от 12,9% годовых. Без скрытых комиссий.</p>
+                    <button class="btn-gold-outline" data-service="Кредитные карты">Подробнее</button>
+                </div>
+
+                <!-- Остальные -->
                 <div class="service-card">
                     <div class="icon"><i class="fas fa-hand-holding-usd"></i></div>
                     <h4>Кредиты</h4>
@@ -1310,6 +1566,94 @@
         </div>
     </section>
 
+    <!-- ===== СТРАНИЦА ВХОДА ===== -->
+    <section class="section" id="page-login">
+        <div class="container">
+            <div class="section-tag">Вход</div>
+            <h2 class="section-title">Войти в <span class="gold">личный кабинет</span></h2>
+            <div class="auth-wrap">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginUsername">Никнейм</label>
+                        <input type="text" id="loginUsername" placeholder="Введите ник" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" placeholder="Введите пароль" required />
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Войти</button>
+                    <div class="auth-error" id="loginError">Неверный ник или пароль</div>
+                    <div class="auth-link">Нет аккаунта? <a href="#" data-page="register">Зарегистрируйтесь</a></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== СТРАНИЦА РЕГИСТРАЦИИ ===== -->
+    <section class="section" id="page-register">
+        <div class="container">
+            <div class="section-tag">Регистрация</div>
+            <h2 class="section-title">Создайте <span class="gold">аккаунт</span></h2>
+            <div class="auth-wrap">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regName">Ваше имя</label>
+                        <input type="text" id="regName" placeholder="Иван Петров" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="regUsername">Никнейм (уникальный)</label>
+                        <input type="text" id="regUsername" placeholder="ivan123" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Пароль (минимум 4 символа)</label>
+                        <input type="password" id="regPassword" placeholder="Придумайте пароль" required />
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-user-plus"></i> Зарегистрироваться</button>
+                    <div class="auth-error" id="registerError">Такой ник уже существует или неверные данные</div>
+                    <div class="auth-link">Уже есть аккаунт? <a href="#" data-page="login">Войдите</a></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ЛИЧНЫЙ КАБИНЕТ (ДАШБОРД) ===== -->
+    <section class="section" id="page-dashboard">
+        <div class="container">
+            <div class="section-tag">Личный кабинет</div>
+            <h2 class="section-title">Добро пожаловать, <span class="gold" id="dashboardUsername">пользователь</span></h2>
+            <div class="dashboard-grid">
+                <!-- Баланс и переводы -->
+                <div class="dashboard-card">
+                    <h3><span class="icon"><i class="fas fa-wallet"></i></span> Мой баланс</h3>
+                    <div class="balance-display" id="balanceDisplay">0 <small>₽</small></div>
+                    <button class="topup-btn" id="topupBtn"><i class="fas fa-plus-circle"></i> Пополнить на 1000 ₽</button>
+                    <hr style="margin: 24px 0; border-color: var(--gray-200);" />
+                    <h3><span class="icon"><i class="fas fa-exchange-alt"></i></span> Перевести</h3>
+                    <form class="transfer-form" id="transferForm">
+                        <div class="form-group">
+                            <label for="transferTo">Ник получателя</label>
+                            <input type="text" id="transferTo" placeholder="введите ник" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="transferAmount">Сумма (₽)</label>
+                            <input type="number" id="transferAmount" placeholder="0" min="1" required />
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Перевести</button>
+                        <div class="transfer-message" id="transferMessage"></div>
+                    </form>
+                </div>
+
+                <!-- История транзакций -->
+                <div class="dashboard-card">
+                    <h3><span class="icon"><i class="fas fa-history"></i></span> История операций</h3>
+                    <div class="transaction-list" id="transactionList">
+                        <div class="no-transactions">Пока нет операций</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ===== ФУТЕР ===== -->
     <footer class="footer">
         <div class="container">
@@ -1369,42 +1713,166 @@
         (function() {
             'use strict';
 
-            // ----- ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ -----
-            const navLinks = document.querySelectorAll('.nav a[data-page]');
-            const sections = {
-                home: document.getElementById('page-home'),
-                about: document.getElementById('page-about'),
-                services: document.getElementById('page-services'),
-                calculator: document.getElementById('page-calculator'),
-                contact: document.getElementById('page-contact')
-            };
+            // ---------- ДАННЫЕ ----------
+            // Ключи localStorage
+            const STORAGE_USERS = 'bank_users';
+            const STORAGE_SESSION = 'bank_session'; // храним ник текущего пользователя
+
+            // Получить всех пользователей
+            function getUsers() {
+                const data = localStorage.getItem(STORAGE_USERS);
+                return data ? JSON.parse(data) : [];
+            }
+
+            // Сохранить пользователей
+            function saveUsers(users) {
+                localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+            }
+
+            // Получить текущего пользователя (объект) или null
+            function getCurrentUser() {
+                const session = localStorage.getItem(STORAGE_SESSION);
+                if (!session) return null;
+                const users = getUsers();
+                return users.find(u => u.username === session) || null;
+            }
+
+            // Сохранить сессию (ник)
+            function setSession(username) {
+                if (username) {
+                    localStorage.setItem(STORAGE_SESSION, username);
+                } else {
+                    localStorage.removeItem(STORAGE_SESSION);
+                }
+            }
+
+            // ---------- ИНИЦИАЛИЗАЦИЯ БАЗЫ (если пусто) ----------
+            function initDatabase() {
+                let users = getUsers();
+                if (users.length === 0) {
+                    // Создаём двух тестовых пользователей
+                    users = [{
+                        id: 1,
+                        name: 'Алексей',
+                        username: 'alex',
+                        password: '1234',
+                        balance: 5000,
+                        transactions: [
+                            { type: 'income', amount: 5000, date: new Date().toISOString(), desc: 'Начальный баланс' }
+                        ]
+                    }, {
+                        id: 2,
+                        name: 'Мария',
+                        username: 'maria',
+                        password: '1234',
+                        balance: 3000,
+                        transactions: [
+                            { type: 'income', amount: 3000, date: new Date().toISOString(), desc: 'Начальный баланс' }
+                        ]
+                    }];
+                    saveUsers(users);
+                }
+            }
+            initDatabase();
+
+            // ---------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ----------
+            function formatDate(iso) {
+                const d = new Date(iso);
+                return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit',
+                    minute: '2-digit' });
+            }
+
+            // ---------- УПРАВЛЕНИЕ СТРАНИЦАМИ ----------
+            const pageIds = ['home', 'about', 'services', 'calculator', 'contact', 'login', 'register', 'dashboard'];
+            const sections = {};
+            pageIds.forEach(id => {
+                sections[id] = document.getElementById('page-' + id);
+            });
+
             let currentPage = 'home';
 
             function showPage(pageId) {
-                // скрыть все
-                Object.keys(sections).forEach(key => {
-                    sections[key].classList.remove('active');
+                // Защита: если не авторизован и пытается открыть dashboard -> редирект на login
+                if (pageId === 'dashboard' && !getCurrentUser()) {
+                    pageId = 'login';
+                }
+                // Если авторизован и пытается открыть login/register -> редирект на dashboard
+                if ((pageId === 'login' || pageId === 'register') && getCurrentUser()) {
+                    pageId = 'dashboard';
+                }
+
+                // Скрыть все
+                pageIds.forEach(id => {
+                    sections[id].classList.remove('active');
                 });
-                // показать нужную
+                // Показать нужную
                 if (sections[pageId]) {
                     sections[pageId].classList.add('active');
                 }
-                // обновить навигацию
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.dataset.page === pageId) {
-                        link.classList.add('active');
-                    }
-                });
                 currentPage = pageId;
-                // закрыть мобильное меню
+
+                // Обновить навигацию
+                updateNav();
+
+                // Если dashboard - обновить данные
+                if (pageId === 'dashboard') {
+                    renderDashboard();
+                }
+
+                // Закрыть мобильное меню
                 document.getElementById('mainNav').classList.remove('open');
                 document.getElementById('hamburger').classList.remove('open');
-                // скролл наверх
+
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
-            navLinks.forEach(link => {
+            // ---------- НАВИГАЦИЯ ----------
+            function updateNav() {
+                const navLinks = document.querySelectorAll('.nav a[data-page]');
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.page === currentPage) {
+                        link.classList.add('active');
+                    }
+                });
+
+                // Обновляем блок авторизации
+                const navAuth = document.getElementById('navAuth');
+                const user = getCurrentUser();
+                if (user) {
+                    navAuth.innerHTML = `
+                        <span class="user-greeting"><i class="fas fa-user"></i> ${user.name} (${user.username})</span>
+                        <a href="#" data-page="dashboard" class="${currentPage === 'dashboard' ? 'active' : ''}">Кабинет</a>
+                        <button id="logoutBtn" class="btn-danger" style="padding: 6px 16px; font-size: 0.8rem;"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+                    `;
+                    document.getElementById('logoutBtn').addEventListener('click', function() {
+                        setSession(null);
+                        showPage('home');
+                        updateNav();
+                    });
+                    // Добавляем обработчики для ссылок в navAuth
+                    navAuth.querySelectorAll('a[data-page]').forEach(link => {
+                        link.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            showPage(this.dataset.page);
+                        });
+                    });
+                } else {
+                    navAuth.innerHTML = `
+                        <a href="#" data-page="login" class="${currentPage === 'login' ? 'active' : ''}">Войти</a>
+                        <a href="#" data-page="register" class="${currentPage === 'register' ? 'active' : ''}">Регистрация</a>
+                    `;
+                    navAuth.querySelectorAll('a[data-page]').forEach(link => {
+                        link.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            showPage(this.dataset.page);
+                        });
+                    });
+                }
+            }
+
+            // ---------- ОБРАБОТЧИКИ НАВИГАЦИИ ----------
+            document.querySelectorAll('.nav a[data-page]').forEach(link => {
                 link.addEventListener('click', function(e) {
                     e.preventDefault();
                     const page = this.dataset.page;
@@ -1412,7 +1880,7 @@
                 });
             });
 
-            // Кнопки "Все услуги" и "Рассчитать кредит" на главной
+            // Кнопки "Все услуги", "Рассчитать кредит", "Войти" на главной
             document.querySelectorAll('[data-page]').forEach(el => {
                 if (el.tagName === 'A' || el.tagName === 'BUTTON') {
                     el.addEventListener('click', function(e) {
@@ -1425,7 +1893,7 @@
                 }
             });
 
-            // ----- МОБИЛЬНОЕ МЕНЮ -----
+            // ---------- МОБИЛЬНОЕ МЕНЮ ----------
             const hamburger = document.getElementById('hamburger');
             const mainNav = document.getElementById('mainNav');
             hamburger.addEventListener('click', function() {
@@ -1433,7 +1901,7 @@
                 mainNav.classList.toggle('open');
             });
 
-            // ----- ХЕДЕР ПРИ СКРОЛЛЕ -----
+            // ---------- ХЕДЕР ПРИ СКРОЛЛЕ ----------
             const header = document.getElementById('header');
             window.addEventListener('scroll', function() {
                 if (window.scrollY > 50) {
@@ -1443,7 +1911,7 @@
                 }
             });
 
-            // ----- КАРУСЕЛЬ ОТЗЫВОВ -----
+            // ---------- КАРУСЕЛЬ ОТЗЫВОВ ----------
             const track = document.getElementById('testimonialsTrack');
             const cards = track.querySelectorAll('.testimonial-card');
             let currentIndex = 0;
@@ -1464,15 +1932,12 @@
             });
 
             window.addEventListener('resize', updateCarousel);
-            // Автоматическая прокрутка
             let autoSlide = setInterval(() => {
                 currentIndex = (currentIndex + 1) % total;
                 updateCarousel();
             }, 5000);
 
-            // Останавливаем автопрокрутку при взаимодействии
-            const controls = document.querySelectorAll('.testimonials-controls button');
-            controls.forEach(btn => {
+            document.querySelectorAll('.testimonials-controls button').forEach(btn => {
                 btn.addEventListener('click', function() {
                     clearInterval(autoSlide);
                     autoSlide = setInterval(() => {
@@ -1482,7 +1947,7 @@
                 });
             });
 
-            // ----- КАЛЬКУЛЯТОР КРЕДИТА -----
+            // ---------- КАЛЬКУЛЯТОР ----------
             const amountSlider = document.getElementById('loanAmount');
             const amountLabel = document.getElementById('amountLabel');
             const termSelect = document.getElementById('loanTerm');
@@ -1525,13 +1990,15 @@
             rateSlider.addEventListener('input', calculateLoan);
             calculateLoan();
 
-            // ----- МОДАЛКА УСЛУГ -----
+            // ---------- МОДАЛКА УСЛУГ ----------
             const modal = document.getElementById('serviceModal');
             const modalTitle = document.getElementById('modalTitle');
             const modalDesc = document.getElementById('modalDesc');
             const closeModal = document.getElementById('closeModal');
 
             const serviceDetails = {
+                'Дебетовые карты': 'Дебетовые карты Visa/Mastercard с бесплатным обслуживанием, кэшбэком до 10% на категории и начислением процентов на остаток до 7% годовых. Выпуск мгновенный в отделении или онлайн.',
+                'Кредитные карты': 'Кредитные карты с лимитом до 500 000 ₽, льготным периодом до 100 дней и ставкой от 12,9% годовых. Снятие наличных без комиссии в наших банкоматах.',
                 'Кредиты': 'Потребительские кредиты на любые цели. Сумма до 5 млн ₽, ставка от 7,9% годовых. Быстрое решение, минимальный пакет документов.',
                 'Ипотека': 'Ипотека на новостройки и вторичное жильё. Ставка от 6,5% годовых. Первоначальный взнос от 10%. Срок до 30 лет.',
                 'Вклады': 'Вклады в рублях и валюте. Доходность до 8,5% годовых. Возможность пополнения и частичного снятия без потери процентов.',
@@ -1555,7 +2022,7 @@
                 if (e.target === this) modal.classList.remove('show');
             });
 
-            // ----- ФОРМА ОБРАТНОЙ СВЯЗИ (валидация) -----
+            // ---------- ФОРМА ОБРАТНОЙ СВЯЗИ ----------
             const form = document.getElementById('contactForm');
             const nameInput = document.getElementById('contactName');
             const phoneInput = document.getElementById('contactPhone');
@@ -1599,17 +2066,14 @@
                 const questionOk = validateField(questionInput, questionError, isQuestionValid);
 
                 if (nameOk && phoneOk && emailOk && questionOk) {
-                    // Имитация отправки
                     successDiv.style.display = 'block';
                     form.reset();
-                    // скрыть сообщение через 5 секунд
                     setTimeout(() => {
                         successDiv.style.display = 'none';
                     }, 5000);
                 }
             });
 
-            // Убираем ошибки при вводе
             [nameInput, phoneInput, emailInput, questionInput].forEach((input, idx) => {
                 input.addEventListener('input', function() {
                     const errors = [nameError, phoneError, emailError, questionError];
@@ -1618,16 +2082,229 @@
                 });
             });
 
-            // ----- ОБНОВЛЕНИЕ ВРЕМЕНИ КУРСОВ -----
+            // ---------- РЕГИСТРАЦИЯ ----------
+            const registerForm = document.getElementById('registerForm');
+            const regName = document.getElementById('regName');
+            const regUsername = document.getElementById('regUsername');
+            const regPassword = document.getElementById('regPassword');
+            const registerError = document.getElementById('registerError');
+
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = regName.value.trim();
+                const username = regUsername.value.trim();
+                const password = regPassword.value.trim();
+
+                if (!name || !username || password.length < 4) {
+                    registerError.textContent = 'Заполните все поля, пароль не менее 4 символов';
+                    registerError.classList.add('show');
+                    return;
+                }
+
+                let users = getUsers();
+                if (users.find(u => u.username === username)) {
+                    registerError.textContent = 'Такой ник уже существует. Выберите другой.';
+                    registerError.classList.add('show');
+                    return;
+                }
+
+                // Создаём нового пользователя
+                const newUser = {
+                    id: users.length ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                    name,
+                    username,
+                    password,
+                    balance: 1000, // стартовый бонус
+                    transactions: [{ type: 'income', amount: 1000, date: new Date().toISOString(), desc: 'Приветственный бонус' }]
+                };
+                users.push(newUser);
+                saveUsers(users);
+
+                // Автоматически входим
+                setSession(username);
+                registerError.classList.remove('show');
+                showPage('dashboard');
+                updateNav();
+            });
+
+            // ---------- ВХОД ----------
+            const loginForm = document.getElementById('loginForm');
+            const loginUsername = document.getElementById('loginUsername');
+            const loginPassword = document.getElementById('loginPassword');
+            const loginError = document.getElementById('loginError');
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = loginUsername.value.trim();
+                const password = loginPassword.value.trim();
+
+                const users = getUsers();
+                const user = users.find(u => u.username === username && u.password === password);
+                if (user) {
+                    setSession(username);
+                    loginError.classList.remove('show');
+                    showPage('dashboard');
+                    updateNav();
+                } else {
+                    loginError.classList.add('show');
+                }
+            });
+
+            // ---------- ДАШБОРД (рендеринг) ----------
+            function renderDashboard() {
+                const user = getCurrentUser();
+                if (!user) {
+                    showPage('login');
+                    return;
+                }
+
+                document.getElementById('dashboardUsername').textContent = user.name;
+
+                // Баланс
+                document.getElementById('balanceDisplay').innerHTML = `${user.balance.toLocaleString()} <small>₽</small>`;
+
+                // Транзакции
+                const list = document.getElementById('transactionList');
+                if (user.transactions && user.transactions.length > 0) {
+                    // Сортируем по дате (сначала новые)
+                    const sorted = [...user.transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+                    list.innerHTML = sorted.map(t => {
+                        const sign = t.type === 'income' ? '+' : '-';
+                        const cls = t.type === 'income' ? 'positive' : 'negative';
+                        return `
+                            <div class="transaction-item">
+                                <div class="details">
+                                    <span class="desc">${t.desc || (t.type === 'income' ? 'Пополнение' : 'Перевод')}</span>
+                                    <span class="date">${formatDate(t.date)}</span>
+                                </div>
+                                <span class="amount ${cls}">${sign} ${t.amount.toLocaleString()} ₽</span>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    list.innerHTML = `<div class="no-transactions">Пока нет операций</div>`;
+                }
+            }
+
+            // ---------- ПОПОЛНЕНИЕ ----------
+            document.getElementById('topupBtn').addEventListener('click', function() {
+                const user = getCurrentUser();
+                if (!user) return;
+                const amount = 1000;
+                user.balance += amount;
+                user.transactions.push({
+                    type: 'income',
+                    amount: amount,
+                    date: new Date().toISOString(),
+                    desc: 'Пополнение баланса'
+                });
+                const users = getUsers();
+                const idx = users.findIndex(u => u.username === user.username);
+                if (idx !== -1) {
+                    users[idx] = user;
+                    saveUsers(users);
+                    setSession(user.username);
+                    renderDashboard();
+                }
+            });
+
+            // ---------- ПЕРЕВОД ----------
+            const transferForm = document.getElementById('transferForm');
+            const transferTo = document.getElementById('transferTo');
+            const transferAmount = document.getElementById('transferAmount');
+            const transferMessage = document.getElementById('transferMessage');
+
+            transferForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const user = getCurrentUser();
+                if (!user) {
+                    showPage('login');
+                    return;
+                }
+
+                const toUsername = transferTo.value.trim();
+                const amount = parseFloat(transferAmount.value);
+
+                if (!toUsername || isNaN(amount) || amount <= 0) {
+                    transferMessage.textContent = 'Введите корректные данные';
+                    transferMessage.className = 'transfer-message error';
+                    return;
+                }
+
+                if (toUsername === user.username) {
+                    transferMessage.textContent = 'Нельзя перевести самому себе';
+                    transferMessage.className = 'transfer-message error';
+                    return;
+                }
+
+                if (user.balance < amount) {
+                    transferMessage.textContent = 'Недостаточно средств';
+                    transferMessage.className = 'transfer-message error';
+                    return;
+                }
+
+                const users = getUsers();
+                const recipient = users.find(u => u.username === toUsername);
+                if (!recipient) {
+                    transferMessage.textContent = 'Пользователь с таким ником не найден';
+                    transferMessage.className = 'transfer-message error';
+                    return;
+                }
+
+                // Списание у отправителя
+                user.balance -= amount;
+                user.transactions.push({
+                    type: 'expense',
+                    amount: amount,
+                    date: new Date().toISOString(),
+                    desc: `Перевод пользователю ${toUsername}`
+                });
+
+                // Зачисление получателю
+                recipient.balance += amount;
+                recipient.transactions.push({
+                    type: 'income',
+                    amount: amount,
+                    date: new Date().toISOString(),
+                    desc: `Перевод от ${user.username}`
+                });
+
+                // Сохраняем
+                const idxSender = users.findIndex(u => u.username === user.username);
+                const idxRecipient = users.findIndex(u => u.username === toUsername);
+                if (idxSender !== -1 && idxRecipient !== -1) {
+                    users[idxSender] = user;
+                    users[idxRecipient] = recipient;
+                    saveUsers(users);
+                    setSession(user.username);
+                    renderDashboard();
+                    transferMessage.textContent = `Перевод ${amount} ₽ пользователю ${toUsername} выполнен!`;
+                    transferMessage.className = 'transfer-message success';
+                    transferTo.value = '';
+                    transferAmount.value = '';
+                } else {
+                    transferMessage.textContent = 'Ошибка при переводе';
+                    transferMessage.className = 'transfer-message error';
+                }
+            });
+
+            // ---------- ОБНОВЛЕНИЕ ВРЕМЕНИ КУРСОВ ----------
             const now = new Date();
             const timeStr = now.toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit' });
             document.getElementById('currencyTime').textContent = 'сегодня, ' + timeStr;
 
-            // ----- ИНИЦИАЛИЗАЦИЯ: показываем главную (уже активна) -----
-            // При загрузке может быть якорь, но мы установим home
-            showPage('home');
+            // ---------- СТАРТ ----------
+            // Проверяем сессию и показываем соответствующую страницу
+            const user = getCurrentUser();
+            if (user) {
+                showPage('dashboard');
+            } else {
+                showPage('home');
+            }
+            updateNav();
 
         })();
     </script>
+
 </body>
 </html>
