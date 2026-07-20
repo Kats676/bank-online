@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🤣 Мем-история: Офисный планктон</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>🤯 Мем-хаос</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            user-select: none;
         }
 
         body {
@@ -16,21 +17,21 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: radial-gradient(circle at 20% 30%, #1b2a3a, #0b121a);
+            background: radial-gradient(circle at 20% 20%, #1b2a3a, #0b1118);
             font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
-            padding: 20px;
+            padding: 12px;
+            touch-action: none;
         }
 
-        .story-container {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(16px);
+        .game-wrap {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(12px);
             border-radius: 48px;
-            padding: 30px 30px 36px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            max-width: 700px;
+            padding: 20px 24px 28px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            max-width: 680px;
             width: 100%;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.06);
         }
 
         .header {
@@ -38,495 +39,555 @@
             justify-content: space-between;
             align-items: center;
             color: #fff;
-            font-size: 1.1rem;
-            font-weight: 500;
-            padding-bottom: 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding-bottom: 14px;
             flex-wrap: wrap;
             gap: 8px;
         }
 
         .header > div {
-            background: rgba(0, 0, 0, 0.3);
-            padding: 6px 18px;
+            background: rgba(0,0,0,0.35);
+            padding: 6px 16px;
             border-radius: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255,255,255,0.06);
+            backdrop-filter: blur(4px);
         }
 
         .header span {
-            font-weight: 700;
             color: #ffe484;
         }
 
-        .scene {
-            margin-top: 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        .lives span {
+            color: #ff6b6b;
         }
 
-        .scene-image {
-            font-size: 5rem;
-            line-height: 1.2;
-            margin-bottom: 16px;
-            text-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
-            animation: pop 0.3s ease;
-        }
-
-        @keyframes pop {
-            0% { transform: scale(0.8); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        .scene-text {
-            font-size: 1.6rem;
-            color: #f0f9ff;
-            font-weight: 600;
-            text-align: center;
-            line-height: 1.4;
-            margin-bottom: 8px;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
-
-        .scene-desc {
-            color: #b0c9de;
-            font-size: 1.1rem;
-            text-align: center;
-            margin-bottom: 20px;
-            padding: 0 10px;
-            opacity: 0.9;
-        }
-
-        .choices {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+        .field {
+            position: relative;
             width: 100%;
-            margin-top: 8px;
+            aspect-ratio: 1 / 1;
+            background: radial-gradient(circle at 30% 30%, #2d4457, #14222e);
+            border-radius: 28px;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+            overflow: hidden;
+            cursor: crosshair;
+            border: 2px solid rgba(255,255,255,0.05);
+            touch-action: none;
         }
 
-        .choice-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 16px 20px;
+        .meme {
+            position: absolute;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 16px;
+            justify-content: center;
+            font-size: 40px;
+            line-height: 1;
             cursor: pointer;
-            transition: all 0.2s ease;
-            color: #d4e4f0;
-            font-size: 1.1rem;
-            font-weight: 500;
+            will-change: transform, top, left;
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.3);
             backdrop-filter: blur(4px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid rgba(255,255,255,0.12);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            transition: transform 0.05s;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            padding: 4px;
         }
 
-        .choice-btn .choice-emoji {
-            font-size: 2.6rem;
-            flex-shrink: 0;
+        .meme .label {
+            font-size: 9px;
+            color: #fff;
+            background: rgba(0,0,0,0.6);
+            padding: 2px 8px;
+            border-radius: 30px;
+            margin-top: 2px;
+            white-space: nowrap;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            border: 1px solid rgba(255,255,255,0.1);
         }
 
-        .choice-btn .choice-label {
-            text-align: left;
+        .meme.bomb {
+            border-color: #ff4444;
+            box-shadow: 0 0 30px rgba(255, 68, 68, 0.3);
         }
 
-        .choice-btn:hover:not(.disabled) {
-            background: rgba(255, 255, 255, 0.14);
-            border-color: rgba(255, 215, 100, 0.5);
-            transform: scale(1.02);
+        .meme.golden {
+            border-color: #ffd700;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
         }
 
-        .choice-btn:active:not(.disabled) {
-            transform: scale(0.97);
+        .meme:active {
+            transform: scale(0.85);
         }
 
-        .choice-btn.disabled {
-            cursor: default;
-            opacity: 0.5;
+        .float-text {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8), 0 0 10px rgba(255,215,0,0.5);
+            animation: floatUp 0.8s ease-out forwards;
+            white-space: nowrap;
+            z-index: 10;
+            font-family: 'Segoe UI', sans-serif;
         }
 
-        .restart-btn {
-            margin-top: 20px;
-            padding: 14px 40px;
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-80px) scale(1.2); }
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            width: 8px;
+            height: 8px;
+            animation: particleFly 0.6s ease-out forwards;
+            z-index: 5;
+        }
+
+        @keyframes particleFly {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+        }
+
+        .btn {
+            margin-top: 18px;
+            padding: 14px 0;
+            width: 100%;
             background: #ffe484;
             border: none;
             border-radius: 60px;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: #1a2a36;
             cursor: pointer;
-            transition: all 0.15s ease;
             box-shadow: 0 6px 0 #b38f3a;
+            transition: all 0.1s ease;
             letter-spacing: 0.5px;
-            width: 100%;
         }
 
-        .restart-btn:active {
+        .btn:active {
             transform: translateY(6px);
             box-shadow: none;
         }
 
-        .hidden {
-            display: none !important;
+        .btn:disabled {
+            opacity: 0.4;
+            transform: translateY(4px);
+            box-shadow: none;
+            pointer-events: none;
         }
 
-        .fade-in {
-            animation: fadeIn 0.4s ease;
-        }
-
-        @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(10px); }
-            100% { opacity: 1; transform: translateY(0); }
+        .result-msg {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #ffe484;
+            margin-top: 12px;
+            min-height: 2.4rem;
+            font-weight: 500;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
         }
 
         @media (max-width: 500px) {
-            .story-container { padding: 20px; }
-            .scene-text { font-size: 1.3rem; }
-            .scene-image { font-size: 3.8rem; }
-            .choice-btn { font-size: 1rem; padding: 14px 16px; }
-            .choice-btn .choice-emoji { font-size: 2rem; }
+            .game-wrap { padding: 14px 16px 20px; }
+            .header { font-size: 1rem; }
+            .meme { width: 60px; height: 60px; font-size: 32px; }
+            .meme .label { font-size: 8px; }
+            .float-text { font-size: 1.2rem; }
         }
     </style>
 </head>
 <body>
-<div class="story-container" id="app">
+<div class="game-wrap">
     <div class="header">
-        <div>🎬 Эпизод <span id="episodeDisplay">1</span></div>
-        <div>📖 <span id="progressDisplay">1 / 6</span></div>
-        <div>🔄 <span id="pathDisplay">Путь</span></div>
+        <div>⏳ <span id="timerDisplay">30</span>с</div>
+        <div>🎯 <span id="scoreDisplay">0</span></div>
+        <div class="lives">❤️ <span id="livesDisplay">3</span></div>
+        <div>🏆 <span id="recordDisplay">0</span></div>
     </div>
 
-    <div class="scene" id="sceneContainer">
-        <div class="scene-image" id="sceneImage">🏢</div>
-        <div class="scene-text" id="sceneTitle">Добро пожаловать в офис!</div>
-        <div class="scene-desc" id="sceneDesc">Ты — офисный планктон. Сегодня будет день...</div>
-        <div class="choices" id="choicesContainer"></div>
-        <button class="restart-btn hidden" id="restartBtn">🔄 Пройти заново</button>
-    </div>
+    <div class="field" id="field"></div>
+
+    <button class="btn" id="startBtn">🚀 Старт</button>
+    <div class="result-msg" id="resultMsg">Кликай по мемам, не попадай по бомбам!</div>
 </div>
 
 <script>
-    (function() {
+    (function(){
         "use strict";
 
-        // ---- Сюжет (дерево решений) ----
-        const story = {
-            // Эпизод 0: начало
-            start: {
-                id: 'start',
-                title: 'Утро в офисе',
-                image: '🏢',
-                desc: 'Ты приходишь на работу. Кофе ещё не готов, а начальник уже звонит. Что делаешь?',
-                choices: [
-                    { emoji: '📞', label: 'Беру трубку и изображаю бурную деятельность', next: 'workaholic' },
-                    { emoji: '☕', label: 'Игнорирую и иду делать кофе', next: 'coffee' },
-                    { emoji: '🛋️', label: 'Сажусь в кресло и делаю вид, что меня нет', next: 'hide' }
-                ]
-            },
-            workaholic: {
-                id: 'workaholic',
-                title: 'Трудоголик',
-                image: '😤',
-                desc: 'Ты отвечаешь на звонок и обещаешь отчёт через час. На самом деле у тебя ничего нет.',
-                choices: [
-                    { emoji: '📊', label: 'Быстро слепить отчёт из старых данных', next: 'report_done' },
-                    { emoji: '🤯', label: 'Впасть в панику и начать искать в интернете', next: 'panic' }
-                ]
-            },
-            coffee: {
-                id: 'coffee',
-                title: 'Кофейная пауза',
-                image: '☕',
-                desc: 'Ты идёшь на кухню, делаешь кофе и встречаешь коллегу, который хочет обсудить вчерашний сериал.',
-                choices: [
-                    { emoji: '🍿', label: 'Обсуждаю сериал, забивая на работу', next: 'series' },
-                    { emoji: '💼', label: 'Вежливо отмахиваюсь и бегу к компьютеру', next: 'workaholic' }
-                ]
-            },
-            hide: {
-                id: 'hide',
-                title: 'Страус',
-                image: '🙈',
-                desc: 'Ты прячешься в кресле, но начальник заходит в кабинет и видит тебя.',
-                choices: [
-                    { emoji: '😬', label: 'Говорю, что собираюсь с мыслями', next: 'thinker' },
-                    { emoji: '💻', label: 'Вдруг начинаю стучать по клавиатуре', next: 'fake_work' }
-                ]
-            },
-            report_done: {
-                id: 'report_done',
-                title: 'Отчёт готов?',
-                image: '📈',
-                desc: 'Ты отправляешь старый отчёт с новым названием. Начальник хвалит и даёт новое задание.',
-                choices: [
-                    { emoji: '😎', label: 'Продолжать в том же духе', next: 'boss_love' },
-                    { emoji: '😰', label: 'Понять, что так нечестно, и начать работать', next: 'honest' }
-                ]
-            },
-            panic: {
-                id: 'panic',
-                title: 'Паника!',
-                image: '😱',
-                desc: 'Ты гуглишь «как быстро сделать отчёт» и находишь смешной мем про работу.',
-                choices: [
-                    { emoji: '😂', label: 'Делаю скрин и отправляю коллегам', next: 'meme_master' },
-                    { emoji: '📋', label: 'Всё-таки сажусь за отчёт', next: 'report_done' }
-                ]
-            },
-            series: {
-                id: 'series',
-                title: 'Сериаломания',
-                image: '📺',
-                desc: 'Вы обсуждаете сериал так увлечённо, что проходите час. Начальник замечает.',
-                choices: [
-                    { emoji: '😇', label: 'Говорю, что это был мозговой штурм', next: 'thinker' },
-                    { emoji: '🏃', label: 'Сбегаю в туалет и жду, пока всё утихнет', next: 'escape' }
-                ]
-            },
-            thinker: {
-                id: 'thinker',
-                title: 'Мыслитель',
-                image: '🤔',
-                desc: 'Ты говоришь, что собираешься с мыслями. Начальник смотрит недоверчиво.',
-                choices: [
-                    { emoji: '📝', label: 'Начинаю писать список дел', next: 'list' },
-                    { emoji: '👀', label: 'Начинаю смотреть в монитор как загипнотизированный', next: 'fake_work' }
-                ]
-            },
-            fake_work: {
-                id: 'fake_work',
-                title: 'Имитация',
-                image: '⌨️',
-                desc: 'Ты быстро стучишь по клавишам, хотя экран выключен. Начальник уходит, но оставляет записку.',
-                choices: [
-                    { emoji: '📄', label: 'Читаю записку и понимаю, что меня раскусили', next: 'exposed' },
-                    { emoji: '🗑️', label: 'Бросаю записку в мусорку и продолжаю', next: 'boss_love' }
-                ]
-            },
-            boss_love: {
-                id: 'boss_love',
-                title: 'Любимчик начальника',
-                image: '😇',
-                desc: 'Ты стал любимчиком начальника. Он даёт тебе важное задание — навести порядок в файлах.',
-                choices: [
-                    { emoji: '📁', label: 'Соглашаюсь и делаю всё аккуратно', next: 'happy_end' },
-                    { emoji: '🔄', label: 'Перемешиваю файлы для прикола', next: 'chaos_end' }
-                ]
-            },
-            honest: {
-                id: 'honest',
-                title: 'Честный сотрудник',
-                image: '😌',
-                desc: 'Ты решаешь всё делать по-честному, и работа действительно спорится. Коллеги уважают.',
-                choices: [
-                    { emoji: '🏆', label: 'Получаешь премию и идёшь домой счастливым', next: 'happy_end' },
-                    { emoji: '🍺', label: 'Идёшь в бар с коллегами праздновать', next: 'party_end' }
-                ]
-            },
-            meme_master: {
-                id: 'meme_master',
-                title: 'Мем-мастер',
-                image: '😂',
-                desc: 'Ты отправляешь мем коллегам, и они ржут целый час. Начальник тоже заходит и смеётся.',
-                choices: [
-                    { emoji: '📱', label: 'Становлюсь главным мем-мейкером в офисе', next: 'meme_legend' },
-                    { emoji: '💻', label: 'Всё-таки делаю отчёт и получаю повышенную зарплату', next: 'happy_end' }
-                ]
-            },
-            escape: {
-                id: 'escape',
-                title: 'Побег',
-                image: '🚪',
-                desc: 'Ты сбегаешь в туалет и сидишь там полчаса. Начальник забывает о тебе.',
-                choices: [
-                    { emoji: '🕰️', label: 'Возвращаюсь как ни в чём не бывало', next: 'fake_work' },
-                    { emoji: '🚗', label: 'Ухожу домой пораньше', next: 'early_end' }
-                ]
-            },
-            list: {
-                id: 'list',
-                title: 'Список дел',
-                image: '📋',
-                desc: 'Ты пишешь список дел и успешно делаешь всё. День продуктивный.',
-                choices: [
-                    { emoji: '✅', label: 'Закрываю все задачи и иду домой довольным', next: 'happy_end' }
-                ]
-            },
-            // ---- Концовки (без выбора) ----
-            exposed: {
-                id: 'exposed',
-                title: 'Разоблачение',
-                image: '👀',
-                desc: 'Ты прочитал записку: «Я знаю, что ты сидишь в телефоне. Исправляйся».',
-                choices: [],
-                isEnd: true,
-                endText: '😅 Ты пойман. Но зато честно! Иди работать.'
-            },
-            happy_end: {
-                id: 'happy_end',
-                title: '🏆 Счастливый конец',
-                image: '🎉',
-                desc: 'Ты идешь домой с ощущением выполненного долга, премией и уважением коллег.',
-                choices: [],
-                isEnd: true,
-                endText: '🎊 Поздравляю! Ты — офисная легенда!'
-            },
-            chaos_end: {
-                id: 'chaos_end',
-                title: '🤪 Хаос',
-                image: '🌀',
-                desc: 'Ты перемешал файлы. Начальник в ярости, но все смеются. В итоге тебя переводят в отдел креатива.',
-                choices: [],
-                isEnd: true,
-                endText: '😜 Иногда хаос — это новый порядок!'
-            },
-            party_end: {
-                id: 'party_end',
-                title: '🍻 Вечеринка',
-                image: '🍺',
-                desc: 'Ты пошёл в бар с коллегами и стал душой компании. На следующий день все звонят с похмелья.',
-                choices: [],
-                isEnd: true,
-                endText: '🍻 За работу! (Ну, почти)'
-            },
-            meme_legend: {
-                id: 'meme_legend',
-                title: '😎 Легенда мемов',
-                image: '📸',
-                desc: 'Ты стал главным поставщиком мемов. В офисе твой телефон — предмет культа.',
-                choices: [],
-                isEnd: true,
-                endText: '🤣 Мемы правят миром! Ты — король!'
-            },
-            early_end: {
-                id: 'early_end',
-                title: '🚀 Ранний уход',
-                image: '🏠',
-                desc: 'Ты ушёл домой пораньше, завалился на диван и смотрел сериалы весь вечер.',
-                choices: [],
-                isEnd: true,
-                endText: '🛋️ Диванный экспертный уровень достигнут!'
+        // ----- DOM -----
+        const field = document.getElementById('field');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const livesDisplay = document.getElementById('livesDisplay');
+        const recordDisplay = document.getElementById('recordDisplay');
+        const startBtn = document.getElementById('startBtn');
+        const resultMsg = document.getElementById('resultMsg');
+
+        // ----- Константы -----
+        const GAME_DURATION = 30;
+        const MAX_LIVES = 3;
+        const BASE_INTERVAL = 600; // мс между спавнами
+        const MAX_MEMES = 8;
+
+        // ----- Мемные фразы (для всплывающих подписей) -----
+        const MEME_PHRASES = [
+            "Этот парень...", "Ничего не понял", "Жду", "Красавчик", "Жизнь боль",
+            "Ой, всё!", "Серьёзно?", "Кек", "Лол", "Шо?", "Огонь", "Пушка",
+            "Мда", "Упс", "Ору", "Ха-ха", "Ну такое", "Легенда", "Кринж", "Вайб"
+        ];
+
+        // ----- Состояние -----
+        let score = 0;
+        let lives = MAX_LIVES;
+        let timeLeft = GAME_DURATION;
+        let gameActive = false;
+        let record = parseInt(localStorage.getItem('memeChaosRecord')) || 0;
+
+        let timerInterval = null;
+        let spawnInterval = null;
+        let moveInterval = null;
+        let memeElements = [];
+
+        // ----- Звуки (Web Audio) -----
+        let audioCtx = null;
+
+        function playTone(freq, duration, type = 'sine', vol = 0.15) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (_) {}
+        }
+
+        function soundClick() { playTone(800, 0.1, 'sine', 0.12); }
+        function soundBomb() { playTone(200, 0.3, 'sawtooth', 0.2); }
+        function soundGolden() { playTone(1200, 0.2, 'sine', 0.15); playTone(1500, 0.2, 'sine', 0.15); }
+        function soundGameOver() { playTone(400, 0.5, 'square', 0.1); }
+
+        // ----- Вспомогательные функции -----
+        function random(min, max) { return Math.random() * (max - min) + min; }
+        function randomInt(min, max) { return Math.floor(random(min, max + 1)); }
+
+        // ----- Создание мема -----
+        function createMeme() {
+            if (!gameActive) return null;
+            if (memeElements.length >= MAX_MEMES) return null;
+
+            const fieldRect = field.getBoundingClientRect();
+            const w = field.clientWidth;
+            const h = field.clientHeight;
+            const size = randomInt(56, 80); // пикселей
+            const isBomb = Math.random() < 0.18; // 18% бомба
+            const isGolden = !isBomb && Math.random() < 0.08; // 8% золотой
+
+            const el = document.createElement('div');
+            el.className = 'meme';
+            if (isBomb) el.classList.add('bomb');
+            if (isGolden) el.classList.add('golden');
+
+            let emoji, label;
+            if (isBomb) {
+                emoji = '😡';
+                label = 'БОМБА';
+            } else if (isGolden) {
+                emoji = '⭐';
+                label = 'ДЖЕКПОТ';
+            } else {
+                const memes = ['😂','🤣','😎','🥳','🤪','😹','🙃','😏','😜','🤣','🥴','😅','🤩','😈','👀','🔥'];
+                emoji = memes[randomInt(0, memes.length-1)];
+                const phrases = ['смех','огонь','кек','вайб','жиза','кринж','пушка'];
+                label = phrases[randomInt(0, phrases.length-1)];
             }
-        };
 
-        // ---- Состояние игры ----
-        let currentSceneId = 'start';
-        let episodeNumber = 1;
-        let pathHistory = ['start'];
+            el.innerHTML = `
+                <span style="font-size:${size*0.6}px; line-height:1;">${emoji}</span>
+                <span class="label">${label}</span>
+            `;
+            el.style.width = size + 'px';
+            el.style.height = size + 'px';
+            el.style.fontSize = (size*0.5) + 'px';
 
-        // ---- DOM ----
-        const sceneImage = document.getElementById('sceneImage');
-        const sceneTitle = document.getElementById('sceneTitle');
-        const sceneDesc = document.getElementById('sceneDesc');
-        const choicesContainer = document.getElementById('choicesContainer');
-        const restartBtn = document.getElementById('restartBtn');
-        const episodeDisplay = document.getElementById('episodeDisplay');
-        const progressDisplay = document.getElementById('progressDisplay');
-        const pathDisplay = document.getElementById('pathDisplay');
+            // Начальная позиция (сверху)
+            const x = random(0, w - size);
+            const y = -size - random(0, 30);
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
 
-        // ---- Отрисовка сцены ----
-        function renderScene(sceneId) {
-            const scene = story[sceneId];
-            if (!scene) return;
+            // Скорость падения (в пикселях за кадр) – зависит от очков
+            const baseSpeed = 1.2 + (score / 15);
+            const speedX = random(-0.6, 0.6) * (1 + score/30);
+            const speedY = random(1.0, 1.8) * (1 + score/20);
+            el.dataset.speedX = speedX;
+            el.dataset.speedY = speedY;
 
-            // Обновляем заголовок, картинку, описание
-            sceneImage.textContent = scene.image || '❓';
-            sceneTitle.textContent = scene.title || '...';
-            sceneDesc.textContent = scene.desc || '';
+            // Обработчик клика
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!gameActive) return;
+                handleMemeClick(el);
+            });
+            el.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                if (!gameActive) return;
+                handleMemeClick(el);
+            }, { passive: false });
 
-            // Эпизод и прогресс
-            episodeDisplay.textContent = episodeNumber;
-            const totalEpisodes = 6; // примерно, но мы покажем "?"
-            progressDisplay.textContent = `${Math.min(episodeNumber, totalEpisodes)} / ${totalEpisodes}+`;
+            field.appendChild(el);
+            memeElements.push(el);
+            return el;
+        }
 
-            // Путь
-            const pathNames = pathHistory.map(id => {
-                const s = story[id];
-                return s ? s.title.substring(0, 12) : id;
-            }).join(' → ');
-            pathDisplay.textContent = pathNames || 'Начало';
+        // ----- Обработка клика по мему -----
+        function handleMemeClick(el) {
+            if (!gameActive) return;
+            const isBomb = el.classList.contains('bomb');
+            const isGolden = el.classList.contains('golden');
 
-            // Очищаем кнопки выбора
-            choicesContainer.innerHTML = '';
-            restartBtn.classList.add('hidden');
+            // Удаляем мем из массива и DOM
+            const idx = memeElements.indexOf(el);
+            if (idx !== -1) memeElements.splice(idx, 1);
+            el.remove();
 
-            // Проверка, финал ли это
-            if (scene.isEnd) {
-                // Показываем финальный текст вместо выбора
-                const endDiv = document.createElement('div');
-                endDiv.style.width = '100%';
-                endDiv.style.textAlign = 'center';
-                endDiv.style.marginTop = '16px';
-                endDiv.style.padding = '20px';
-                endDiv.style.background = 'rgba(255,215,0,0.1)';
-                endDiv.style.borderRadius = '24px';
-                endDiv.style.border = '1px solid rgba(255,215,0,0.3)';
-                endDiv.innerHTML = `
-                    <div style="font-size: 3rem; margin-bottom: 8px;">${scene.image || '🎯'}</div>
-                    <div style="color: #ffe484; font-weight: 600; font-size: 1.3rem;">${scene.endText || 'Конец!'}</div>
-                `;
-                choicesContainer.appendChild(endDiv);
-
-                // Показываем кнопку перезапуска
-                restartBtn.classList.remove('hidden');
-                restartBtn.textContent = '🔄 Начать заново';
+            if (isBomb) {
+                // Бомба: отнимаем жизнь
+                lives--;
+                livesDisplay.textContent = lives;
+                soundBomb();
+                spawnFloatText(el, '💥 Ой, всё!', '#ff6b6b');
+                spawnParticles(el, 15, '#ff4444');
+                if (lives <= 0) {
+                    endGame('💀 Ты взорвался!');
+                }
                 return;
             }
 
-            // Если есть выборы — создаём кнопки
-            if (scene.choices && scene.choices.length > 0) {
-                scene.choices.forEach((choice, index) => {
-                    const btn = document.createElement('div');
-                    btn.className = 'choice-btn';
-                    btn.innerHTML = `
-                        <span class="choice-emoji">${choice.emoji || '🔹'}</span>
-                        <span class="choice-label">${choice.label}</span>
-                    `;
-                    btn.addEventListener('click', () => {
-                        // Переход к следующей сцене
-                        const nextId = choice.next;
-                        if (nextId && story[nextId]) {
-                            // Добавляем в историю
-                            pathHistory.push(nextId);
-                            episodeNumber++;
-                            renderScene(nextId);
-                            // прокручиваем вверх
-                            document.getElementById('app').scrollIntoView({ behavior: 'smooth' });
-                        } else {
-                            alert('Ошибка: нет такой сцены!');
-                        }
-                    });
-                    choicesContainer.appendChild(btn);
-                });
+            // Обычный или золотой
+            let points = 1;
+            let phrase = MEME_PHRASES[randomInt(0, MEME_PHRASES.length-1)];
+            if (isGolden) {
+                points = 5;
+                phrase = '⭐ ДЖЕКПОТ!';
+                soundGolden();
+                spawnParticles(el, 30, '#ffd700');
+                spawnParticles(el, 20, '#ffaa00');
             } else {
-                // Если нет выборов и не финал — возможно, надо показать что-то
-                // Но по логике таких не должно быть
-                const msg = document.createElement('div');
-                msg.textContent = 'Дальше пока ничего...';
-                msg.style.color = '#fff';
-                choicesContainer.appendChild(msg);
-                // покажем рестарт
-                restartBtn.classList.remove('hidden');
-                restartBtn.textContent = '🔄 Начать заново';
+                soundClick();
+                spawnParticles(el, 10, '#ffb347');
+            }
+
+            score += points;
+            scoreDisplay.textContent = score;
+            spawnFloatText(el, `+${points} ${phrase}`, isGolden ? '#ffd700' : '#ffe484');
+
+            // Проверяем рекорд
+            if (score > record) {
+                record = score;
+                localStorage.setItem('memeChaosRecord', String(record));
+                recordDisplay.textContent = record;
+            }
+
+            // После клика сразу спауним новый мем (если игра активна)
+            if (gameActive) {
+                createMeme();
             }
         }
 
-        // ---- Перезапуск ----
-        function restartGame() {
-            currentSceneId = 'start';
-            episodeNumber = 1;
-            pathHistory = ['start'];
-            renderScene('start');
-            // прячем кнопку рестарта, если она видна
-            restartBtn.classList.add('hidden');
+        // ----- Всплывающий текст -----
+        function spawnFloatText(refEl, text, color = '#fff') {
+            const rect = refEl.getBoundingClientRect();
+            const fieldRect = field.getBoundingClientRect();
+            const x = rect.left - fieldRect.left + rect.width/2 - 30;
+            const y = rect.top - fieldRect.top - 10;
+            const el = document.createElement('div');
+            el.className = 'float-text';
+            el.textContent = text;
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            el.style.color = color;
+            el.style.fontSize = (1.2 + Math.random()*0.6) + 'rem';
+            field.appendChild(el);
+            setTimeout(() => el.remove(), 800);
         }
 
-        // ---- Обработчик на рестарт ----
-        restartBtn.addEventListener('click', restartGame);
+        // ----- Частицы -----
+        function spawnParticles(refEl, count, color) {
+            const rect = refEl.getBoundingClientRect();
+            const fieldRect = field.getBoundingClientRect();
+            const cx = rect.left - fieldRect.left + rect.width/2;
+            const cy = rect.top - fieldRect.top + rect.height/2;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = random(4, 12);
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.background = color;
+                p.style.left = cx + 'px';
+                p.style.top = cy + 'px';
+                const angle = random(0, 2*Math.PI);
+                const dist = random(30, 100);
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist - 30;
+                p.style.setProperty('--tx', tx + 'px');
+                p.style.setProperty('--ty', ty + 'px');
+                field.appendChild(p);
+                setTimeout(() => p.remove(), 600);
+            }
+        }
 
-        // ---- Инициализация ----
-        renderScene('start');
+        // ----- Движение мемов (обновление кадров) -----
+        function moveMemes() {
+            if (!gameActive) return;
+            const w = field.clientWidth;
+            const h = field.clientHeight;
+            const toRemove = [];
+
+            for (let el of memeElements) {
+                let x = parseFloat(el.style.left) || 0;
+                let y = parseFloat(el.style.top) || 0;
+                const speedX = parseFloat(el.dataset.speedX) || 0;
+                const speedY = parseFloat(el.dataset.speedY) || 0.8;
+                const size = el.offsetWidth || 60;
+
+                x += speedX;
+                y += speedY;
+
+                // Отражение от боковых стенок
+                if (x < 0 || x + size > w) {
+                    el.dataset.speedX = -speedX;
+                    x += speedX * 2;
+                }
+                // Если упало ниже экрана — убираем (штраф?)
+                if (y > h + 50) {
+                    toRemove.push(el);
+                    continue;
+                }
+
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+            }
+
+            // Удаляем мемы, вышедшие за пределы (без штрафа, просто исчезают)
+            for (let el of toRemove) {
+                const idx = memeElements.indexOf(el);
+                if (idx !== -1) memeElements.splice(idx, 1);
+                el.remove();
+            }
+
+            // Если слишком мало мемов, спауним дополнительно
+            if (gameActive && memeElements.length < 3 && Math.random() < 0.2) {
+                createMeme();
+            }
+        }
+
+        // ----- Спавн нового мема (периодический) -----
+        function spawnNewMeme() {
+            if (!gameActive) return;
+            createMeme();
+        }
+
+        // ----- Таймер -----
+        function updateTimer() {
+            timeLeft--;
+            timerDisplay.textContent = timeLeft;
+            if (timeLeft <= 0) {
+                endGame('⏰ Время вышло!');
+            }
+        }
+
+        // ----- Конец игры -----
+        function endGame(message) {
+            if (!gameActive) return;
+            gameActive = false;
+            clearInterval(timerInterval);
+            clearInterval(spawnInterval);
+            clearInterval(moveInterval);
+            timerInterval = null;
+            spawnInterval = null;
+            moveInterval = null;
+
+            // Удаляем все мемы
+            for (let el of memeElements) {
+                el.remove();
+            }
+            memeElements = [];
+
+            startBtn.disabled = false;
+            startBtn.textContent = '🔄 Играть снова';
+
+            let finalMsg = message + ` Счёт: ${score}`;
+            if (score >= record && score > 0) finalMsg += ' 🏆 НОВЫЙ РЕКОРД!';
+            resultMsg.textContent = finalMsg;
+            soundGameOver();
+
+            // Обновим рекорд, если нужно (уже обновлён)
+        }
+
+        // ----- Запуск игры -----
+        function startGame() {
+            // Сброс
+            if (timerInterval) clearInterval(timerInterval);
+            if (spawnInterval) clearInterval(spawnInterval);
+            if (moveInterval) clearInterval(moveInterval);
+
+            for (let el of memeElements) el.remove();
+            memeElements = [];
+
+            score = 0;
+            lives = MAX_LIVES;
+            timeLeft = GAME_DURATION;
+            gameActive = true;
+
+            timerDisplay.textContent = timeLeft;
+            scoreDisplay.textContent = score;
+            livesDisplay.textContent = lives;
+            recordDisplay.textContent = record;
+            resultMsg.textContent = '🤪 Лови мемы, избегай бомб!';
+            startBtn.disabled = true;
+            startBtn.textContent = '⏳ Игра...';
+
+            // Запускаем таймер
+            timerInterval = setInterval(updateTimer, 1000);
+
+            // Спауним начальные мемы
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => { if (gameActive) createMeme(); }, i * 200);
+            }
+
+            // Периодический спавн
+            const spawnRate = Math.max(200, BASE_INTERVAL - score * 5);
+            spawnInterval = setInterval(spawnNewMeme, spawnRate);
+
+            // Цикл движения (60 fps)
+            moveInterval = setInterval(moveMemes, 1000/60);
+        }
+
+        // ----- Обработка кнопки старта -----
+        startBtn.addEventListener('click', startGame);
+
+        // ----- Инициализация рекорда -----
+        recordDisplay.textContent = record;
+        resultMsg.textContent = 'Нажми "Старт" и кликай по мемам! (бомбы пропускай)';
+
+        // ----- Если игра уже неактивна, даем возможность рестарта -----
+        // (пусто)
     })();
 </script>
 </body>
