@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>😂 Мем-викторина</title>
+    <title>🤣 Мем-история: Офисный планктон</title>
     <style>
         * {
             margin: 0;
@@ -16,18 +16,18 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: radial-gradient(circle at 20% 30%, #1e2a36, #0b1219);
+            background: radial-gradient(circle at 20% 30%, #1b2a3a, #0b121a);
             font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
-            padding: 16px;
+            padding: 20px;
         }
 
-        .game-box {
-            background: rgba(255, 255, 255, 0.05);
+        .story-container {
+            background: rgba(255, 255, 255, 0.06);
             backdrop-filter: blur(16px);
             border-radius: 48px;
-            padding: 30px 32px 36px;
+            padding: 30px 30px 36px;
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            max-width: 720px;
+            max-width: 700px;
             width: 100%;
             border: 1px solid rgba(255, 255, 255, 0.06);
             transition: all 0.3s;
@@ -43,7 +43,7 @@
             padding-bottom: 16px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
 
         .header > div {
@@ -58,115 +58,95 @@
             color: #ffe484;
         }
 
-        .question-area {
+        .scene {
             margin-top: 24px;
-            min-height: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .question-text {
-            font-size: 1.7rem;
-            color: #f0f9ff;
-            font-weight: 600;
-            line-height: 1.4;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
-
-        .options-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-top: 24px;
-        }
-
-        .option-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 2px solid rgba(255, 255, 255, 0.08);
-            border-radius: 24px;
-            padding: 18px 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
+        }
+
+        .scene-image {
+            font-size: 5rem;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .scene-text {
+            font-size: 1.6rem;
+            color: #f0f9ff;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .scene-desc {
+            color: #b0c9de;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 0 10px;
+            opacity: 0.9;
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .choice-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
             cursor: pointer;
             transition: all 0.2s ease;
             color: #d4e4f0;
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: 500;
             backdrop-filter: blur(4px);
             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
 
-        .option-btn .emoji-big {
-            font-size: 3.2rem;
-            line-height: 1.2;
+        .choice-btn .choice-emoji {
+            font-size: 2.6rem;
+            flex-shrink: 0;
         }
 
-        .option-btn .label {
-            font-size: 0.95rem;
-            opacity: 0.9;
+        .choice-btn .choice-label {
+            text-align: left;
         }
 
-        .option-btn:hover:not(.disabled) {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 215, 100, 0.4);
+        .choice-btn:hover:not(.disabled) {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 215, 100, 0.5);
             transform: scale(1.02);
         }
 
-        .option-btn.correct {
-            border-color: #6fcf97;
-            background: rgba(111, 207, 151, 0.2);
-            box-shadow: 0 0 20px rgba(111, 207, 151, 0.2);
+        .choice-btn:active:not(.disabled) {
+            transform: scale(0.97);
         }
 
-        .option-btn.wrong {
-            border-color: #f28b82;
-            background: rgba(242, 139, 130, 0.2);
-        }
-
-        .option-btn.disabled {
+        .choice-btn.disabled {
             cursor: default;
-            opacity: 0.6;
+            opacity: 0.5;
         }
 
-        .feedback {
-            margin-top: 24px;
-            padding: 16px 20px;
-            border-radius: 20px;
-            background: rgba(0,0,0,0.25);
-            border: 1px solid rgba(255,255,255,0.05);
-            min-height: 80px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .feedback .meme-display {
-            font-size: 4rem;
-            line-height: 1.2;
-        }
-
-        .feedback .meme-text {
-            font-size: 1.2rem;
-            color: #ffe484;
-            margin-top: 8px;
-            font-weight: 500;
-        }
-
-        .feedback .result-detail {
-            color: #b0c4d9;
-            font-size: 1rem;
-            margin-top: 4px;
-        }
-
-        .btn-next {
+        .restart-btn {
             margin-top: 20px;
             padding: 14px 40px;
             background: #ffe484;
@@ -179,357 +159,374 @@
             transition: all 0.15s ease;
             box-shadow: 0 6px 0 #b38f3a;
             letter-spacing: 0.5px;
+            width: 100%;
         }
 
-        .btn-next:active {
+        .restart-btn:active {
             transform: translateY(6px);
             box-shadow: none;
-        }
-
-        .btn-next:disabled {
-            opacity: 0.4;
-            transform: translateY(4px);
-            box-shadow: none;
-            pointer-events: none;
-        }
-
-        .restart-btn {
-            background: #6c8c9c;
-            box-shadow: 0 6px 0 #3d5a66;
-            color: #fff;
-        }
-
-        .score-final {
-            font-size: 2.5rem;
-            color: #ffe484;
-            font-weight: 700;
         }
 
         .hidden {
             display: none !important;
         }
 
+        .fade-in {
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
         @media (max-width: 500px) {
-            .game-box { padding: 20px; }
-            .question-text { font-size: 1.3rem; }
-            .options-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-            .option-btn .emoji-big { font-size: 2.4rem; }
-            .option-btn .label { font-size: 0.8rem; }
-            .feedback .meme-display { font-size: 3rem; }
+            .story-container { padding: 20px; }
+            .scene-text { font-size: 1.3rem; }
+            .scene-image { font-size: 3.8rem; }
+            .choice-btn { font-size: 1rem; padding: 14px 16px; }
+            .choice-btn .choice-emoji { font-size: 2rem; }
         }
     </style>
 </head>
 <body>
-<div class="game-box" id="app">
+<div class="story-container" id="app">
     <div class="header">
-        <div>🏆 <span id="scoreDisplay">0</span></div>
-        <div>📌 <span id="progressDisplay">1 / 10</span></div>
-        <div>⭐ Рекорд: <span id="recordDisplay">0</span></div>
+        <div>🎬 Эпизод <span id="episodeDisplay">1</span></div>
+        <div>📖 <span id="progressDisplay">1 / 6</span></div>
+        <div>🔄 <span id="pathDisplay">Путь</span></div>
     </div>
 
-    <!-- Вопрос -->
-    <div class="question-area">
-        <div class="question-text" id="questionText">Загрузка...</div>
+    <div class="scene" id="sceneContainer">
+        <div class="scene-image" id="sceneImage">🏢</div>
+        <div class="scene-text" id="sceneTitle">Добро пожаловать в офис!</div>
+        <div class="scene-desc" id="sceneDesc">Ты — офисный планктон. Сегодня будет день...</div>
+        <div class="choices" id="choicesContainer"></div>
+        <button class="restart-btn hidden" id="restartBtn">🔄 Пройти заново</button>
     </div>
-
-    <!-- Варианты ответов -->
-    <div class="options-grid" id="optionsContainer"></div>
-
-    <!-- Обратная связь после ответа -->
-    <div class="feedback" id="feedbackArea">
-        <div class="meme-display" id="memeEmoji">🤔</div>
-        <div class="meme-text" id="memeText">Нажми на вариант</div>
-        <div class="result-detail" id="resultDetail"></div>
-    </div>
-
-    <!-- Кнопка "Дальше" / "Снова" -->
-    <button class="btn-next" id="actionBtn">Дальше ➜</button>
 </div>
 
 <script>
     (function() {
         "use strict";
 
-        // ---- Вопросы (10 штук) ----
-        const questions = [
-            {
-                question: "Какой мем лучше всего описывает утро понедельника?",
-                options: [
-                    { emoji: "🐱", label: "Кот, который не хочет вставать" },
-                    { emoji: "🤯", label: "Взрыв мозга от будильника" },
-                    { emoji: "☕", label: "Кофе — мой лучший друг" },
-                    { emoji: "😭", label: "Слёзы и молитвы" }
-                ],
-                correct: 0,
-                memeEmoji: "🐱",
-                memeText: "Кот — наш дух понедельника!",
-                detail: "Коты лучше всех понимают, что такое 'ещё пять минуточек'."
+        // ---- Сюжет (дерево решений) ----
+        const story = {
+            // Эпизод 0: начало
+            start: {
+                id: 'start',
+                title: 'Утро в офисе',
+                image: '🏢',
+                desc: 'Ты приходишь на работу. Кофе ещё не готов, а начальник уже звонит. Что делаешь?',
+                choices: [
+                    { emoji: '📞', label: 'Беру трубку и изображаю бурную деятельность', next: 'workaholic' },
+                    { emoji: '☕', label: 'Игнорирую и иду делать кофе', next: 'coffee' },
+                    { emoji: '🛋️', label: 'Сажусь в кресло и делаю вид, что меня нет', next: 'hide' }
+                ]
             },
-            {
-                question: "Что ты чувствуешь, когда видишь зарплату?",
-                options: [
-                    { emoji: "😂", label: "Смех сквозь слёзы" },
-                    { emoji: "😱", label: "Шок и ужас" },
-                    { emoji: "🤡", label: "Я клоун" },
-                    { emoji: "🕊️", label: "Голубь мира" }
-                ],
-                correct: 2,
-                memeEmoji: "🤡",
-                memeText: "Мы все немного клоуны, когда смотрим на цифры.",
-                detail: "Зарплата — это шоу, где главный клоун — ты."
+            workaholic: {
+                id: 'workaholic',
+                title: 'Трудоголик',
+                image: '😤',
+                desc: 'Ты отвечаешь на звонок и обещаешь отчёт через час. На самом деле у тебя ничего нет.',
+                choices: [
+                    { emoji: '📊', label: 'Быстро слепить отчёт из старых данных', next: 'report_done' },
+                    { emoji: '🤯', label: 'Впасть в панику и начать искать в интернете', next: 'panic' }
+                ]
             },
-            {
-                question: "Твой коллега рассказывает тебе скучный план на встрече. Твоя реакция?",
-                options: [
-                    { emoji: "😴", label: "Уже сплю" },
-                    { emoji: "🧐", label: "Делаю вид, что слушаю" },
-                    { emoji: "🙄", label: "Закатываю глаза" },
-                    { emoji: "🎧", label: "В наушниках своё" }
-                ],
-                correct: 1,
-                memeEmoji: "🧐",
-                memeText: "Я внимательно слушаю... или нет?",
-                detail: "Главное — сохранять серьёзное лицо."
+            coffee: {
+                id: 'coffee',
+                title: 'Кофейная пауза',
+                image: '☕',
+                desc: 'Ты идёшь на кухню, делаешь кофе и встречаешь коллегу, который хочет обсудить вчерашний сериал.',
+                choices: [
+                    { emoji: '🍿', label: 'Обсуждаю сериал, забивая на работу', next: 'series' },
+                    { emoji: '💼', label: 'Вежливо отмахиваюсь и бегу к компьютеру', next: 'workaholic' }
+                ]
             },
-            {
-                question: "Что говоришь, когда не слышишь собеседника в шумном месте?",
-                options: [
-                    { emoji: "🗣️", label: "Громко переспрашиваешь" },
-                    { emoji: "🤷", label: "Пожимаешь плечами" },
-                    { emoji: "🙉", label: "Я обезьяна, не слышу" },
-                    { emoji: "💬", label: "Пишешь в мессенджере" }
-                ],
-                correct: 2,
-                memeEmoji: "🙉",
-                memeText: "Обезьяны — эксперты по игнорированию шума.",
-                detail: "Идеальный ответ, когда ничего не понятно."
+            hide: {
+                id: 'hide',
+                title: 'Страус',
+                image: '🙈',
+                desc: 'Ты прячешься в кресле, но начальник заходит в кабинет и видит тебя.',
+                choices: [
+                    { emoji: '😬', label: 'Говорю, что собираюсь с мыслями', next: 'thinker' },
+                    { emoji: '💻', label: 'Вдруг начинаю стучать по клавиатуре', next: 'fake_work' }
+                ]
             },
-            {
-                question: "Какой мем подходит к фразе 'Я всё контролирую'?",
-                options: [
-                    { emoji: "🔥", label: "Пожарный с огнетушителем" },
-                    { emoji: "🐧", label: "Пингвин на айсберге" },
-                    { emoji: "🤖", label: "Робот с глюками" },
-                    { emoji: "🐴", label: "Конь в пальто" }
-                ],
-                correct: 0,
-                memeEmoji: "🔥",
-                memeText: "Это прекрасный контролируемый пожар!",
-                detail: "Когда всё идёт по плану... плану хаоса."
+            report_done: {
+                id: 'report_done',
+                title: 'Отчёт готов?',
+                image: '📈',
+                desc: 'Ты отправляешь старый отчёт с новым названием. Начальник хвалит и даёт новое задание.',
+                choices: [
+                    { emoji: '😎', label: 'Продолжать в том же духе', next: 'boss_love' },
+                    { emoji: '😰', label: 'Понять, что так нечестно, и начать работать', next: 'honest' }
+                ]
             },
-            {
-                question: "Твой друг прислал длинное голосовое сообщение. Твои действия?",
-                options: [
-                    { emoji: "🎧", label: "Слушаю на скорости x2" },
-                    { emoji: "📝", label: "Прошу переписать текстом" },
-                    { emoji: "🙉", label: "Не открываю" },
-                    { emoji: "😈", label: "Отвечаю таким же" }
-                ],
-                correct: 3,
-                memeEmoji: "😈",
-                memeText: "Зло порождает зло!",
-                detail: "Теперь он поймёт, как это бесит."
+            panic: {
+                id: 'panic',
+                title: 'Паника!',
+                image: '😱',
+                desc: 'Ты гуглишь «как быстро сделать отчёт» и находишь смешной мем про работу.',
+                choices: [
+                    { emoji: '😂', label: 'Делаю скрин и отправляю коллегам', next: 'meme_master' },
+                    { emoji: '📋', label: 'Всё-таки сажусь за отчёт', next: 'report_done' }
+                ]
             },
-            {
-                question: "Что ты говоришь, когда кто-то спрашивает 'Что делаешь?'",
-                options: [
-                    { emoji: "🛋️", label: "Лежу на диване" },
-                    { emoji: "💻", label: "Работаю (на самом деле играю)" },
-                    { emoji: "🍕", label: "Ем пиццу" },
-                    { emoji: "🤫", label: "Секрет" }
-                ],
-                correct: 1,
-                memeEmoji: "💻",
-                memeText: "Работаю... с мемами.",
-                detail: "Главное — занять лицо делом."
+            series: {
+                id: 'series',
+                title: 'Сериаломания',
+                image: '📺',
+                desc: 'Вы обсуждаете сериал так увлечённо, что проходите час. Начальник замечает.',
+                choices: [
+                    { emoji: '😇', label: 'Говорю, что это был мозговой штурм', next: 'thinker' },
+                    { emoji: '🏃', label: 'Сбегаю в туалет и жду, пока всё утихнет', next: 'escape' }
+                ]
             },
-            {
-                question: "Какой мем отвечает на 'У тебя всё получится'?",
-                options: [
-                    { emoji: "😎", label: "Конечно, я гений" },
-                    { emoji: "🙃", label: "Перевёрнутый смайл" },
-                    { emoji: "🤞", label: "Пальцы скрещены" },
-                    { emoji: "🐢", label: "Черепаха спешит" }
-                ],
-                correct: 2,
-                memeEmoji: "🤞",
-                memeText: "Надежда умирает последней.",
-                detail: "Лучше перестраховаться."
+            thinker: {
+                id: 'thinker',
+                title: 'Мыслитель',
+                image: '🤔',
+                desc: 'Ты говоришь, что собираешься с мыслями. Начальник смотрит недоверчиво.',
+                choices: [
+                    { emoji: '📝', label: 'Начинаю писать список дел', next: 'list' },
+                    { emoji: '👀', label: 'Начинаю смотреть в монитор как загипнотизированный', next: 'fake_work' }
+                ]
             },
-            {
-                question: "Ты на диете, но видишь пиццу. Твой внутренний голос?",
-                options: [
-                    { emoji: "🍕", label: "Одна кусочек не страшно" },
-                    { emoji: "😈", label: "Съешь всё" },
-                    { emoji: "🏋️", label: "Потом отходишь" },
-                    { emoji: "🤷", label: "Жизнь одна" }
-                ],
-                correct: 3,
-                memeEmoji: "🤷",
-                memeText: "Жизнь одна, а пицца — вечна.",
-                detail: "Диеты начинаются с понедельника."
+            fake_work: {
+                id: 'fake_work',
+                title: 'Имитация',
+                image: '⌨️',
+                desc: 'Ты быстро стучишь по клавишам, хотя экран выключен. Начальник уходит, но оставляет записку.',
+                choices: [
+                    { emoji: '📄', label: 'Читаю записку и понимаю, что меня раскусили', next: 'exposed' },
+                    { emoji: '🗑️', label: 'Бросаю записку в мусорку и продолжаю', next: 'boss_love' }
+                ]
             },
-            {
-                question: "Финальный вопрос: Какой мем спасает в любой жизненной ситуации?",
-                options: [
-                    { emoji: "🐱", label: "Кот в шляпе" },
-                    { emoji: "😂", label: "Плачущий смех" },
-                    { emoji: "🤗", label: "Обнимашки" },
-                    { emoji: "🦄", label: "Единорог с радугой" }
-                ],
-                correct: 1,
-                memeEmoji: "😂",
-                memeText: "Смех — лучшее лекарство!",
-                detail: "Мемы лечат душу."
+            boss_love: {
+                id: 'boss_love',
+                title: 'Любимчик начальника',
+                image: '😇',
+                desc: 'Ты стал любимчиком начальника. Он даёт тебе важное задание — навести порядок в файлах.',
+                choices: [
+                    { emoji: '📁', label: 'Соглашаюсь и делаю всё аккуратно', next: 'happy_end' },
+                    { emoji: '🔄', label: 'Перемешиваю файлы для прикола', next: 'chaos_end' }
+                ]
+            },
+            honest: {
+                id: 'honest',
+                title: 'Честный сотрудник',
+                image: '😌',
+                desc: 'Ты решаешь всё делать по-честному, и работа действительно спорится. Коллеги уважают.',
+                choices: [
+                    { emoji: '🏆', label: 'Получаешь премию и идёшь домой счастливым', next: 'happy_end' },
+                    { emoji: '🍺', label: 'Идёшь в бар с коллегами праздновать', next: 'party_end' }
+                ]
+            },
+            meme_master: {
+                id: 'meme_master',
+                title: 'Мем-мастер',
+                image: '😂',
+                desc: 'Ты отправляешь мем коллегам, и они ржут целый час. Начальник тоже заходит и смеётся.',
+                choices: [
+                    { emoji: '📱', label: 'Становлюсь главным мем-мейкером в офисе', next: 'meme_legend' },
+                    { emoji: '💻', label: 'Всё-таки делаю отчёт и получаю повышенную зарплату', next: 'happy_end' }
+                ]
+            },
+            escape: {
+                id: 'escape',
+                title: 'Побег',
+                image: '🚪',
+                desc: 'Ты сбегаешь в туалет и сидишь там полчаса. Начальник забывает о тебе.',
+                choices: [
+                    { emoji: '🕰️', label: 'Возвращаюсь как ни в чём не бывало', next: 'fake_work' },
+                    { emoji: '🚗', label: 'Ухожу домой пораньше', next: 'early_end' }
+                ]
+            },
+            list: {
+                id: 'list',
+                title: 'Список дел',
+                image: '📋',
+                desc: 'Ты пишешь список дел и успешно делаешь всё. День продуктивный.',
+                choices: [
+                    { emoji: '✅', label: 'Закрываю все задачи и иду домой довольным', next: 'happy_end' }
+                ]
+            },
+            // ---- Концовки (без выбора) ----
+            exposed: {
+                id: 'exposed',
+                title: 'Разоблачение',
+                image: '👀',
+                desc: 'Ты прочитал записку: «Я знаю, что ты сидишь в телефоне. Исправляйся».',
+                choices: [],
+                isEnd: true,
+                endText: '😅 Ты пойман. Но зато честно! Иди работать.'
+            },
+            happy_end: {
+                id: 'happy_end',
+                title: '🏆 Счастливый конец',
+                image: '🎉',
+                desc: 'Ты идешь домой с ощущением выполненного долга, премией и уважением коллег.',
+                choices: [],
+                isEnd: true,
+                endText: '🎊 Поздравляю! Ты — офисная легенда!'
+            },
+            chaos_end: {
+                id: 'chaos_end',
+                title: '🤪 Хаос',
+                image: '🌀',
+                desc: 'Ты перемешал файлы. Начальник в ярости, но все смеются. В итоге тебя переводят в отдел креатива.',
+                choices: [],
+                isEnd: true,
+                endText: '😜 Иногда хаос — это новый порядок!'
+            },
+            party_end: {
+                id: 'party_end',
+                title: '🍻 Вечеринка',
+                image: '🍺',
+                desc: 'Ты пошёл в бар с коллегами и стал душой компании. На следующий день все звонят с похмелья.',
+                choices: [],
+                isEnd: true,
+                endText: '🍻 За работу! (Ну, почти)'
+            },
+            meme_legend: {
+                id: 'meme_legend',
+                title: '😎 Легенда мемов',
+                image: '📸',
+                desc: 'Ты стал главным поставщиком мемов. В офисе твой телефон — предмет культа.',
+                choices: [],
+                isEnd: true,
+                endText: '🤣 Мемы правят миром! Ты — король!'
+            },
+            early_end: {
+                id: 'early_end',
+                title: '🚀 Ранний уход',
+                image: '🏠',
+                desc: 'Ты ушёл домой пораньше, завалился на диван и смотрел сериалы весь вечер.',
+                choices: [],
+                isEnd: true,
+                endText: '🛋️ Диванный экспертный уровень достигнут!'
             }
-        ];
+        };
 
-        // ---- Состояние ----
-        let currentIndex = 0;
-        let score = 0;
-        let record = parseInt(localStorage.getItem('memeQuizRecord')) || 0;
-        let answered = false;
+        // ---- Состояние игры ----
+        let currentSceneId = 'start';
+        let episodeNumber = 1;
+        let pathHistory = ['start'];
 
-        // DOM
-        const questionText = document.getElementById('questionText');
-        const optionsContainer = document.getElementById('optionsContainer');
-        const scoreDisplay = document.getElementById('scoreDisplay');
+        // ---- DOM ----
+        const sceneImage = document.getElementById('sceneImage');
+        const sceneTitle = document.getElementById('sceneTitle');
+        const sceneDesc = document.getElementById('sceneDesc');
+        const choicesContainer = document.getElementById('choicesContainer');
+        const restartBtn = document.getElementById('restartBtn');
+        const episodeDisplay = document.getElementById('episodeDisplay');
         const progressDisplay = document.getElementById('progressDisplay');
-        const recordDisplay = document.getElementById('recordDisplay');
-        const memeEmoji = document.getElementById('memeEmoji');
-        const memeText = document.getElementById('memeText');
-        const resultDetail = document.getElementById('resultDetail');
-        const actionBtn = document.getElementById('actionBtn');
+        const pathDisplay = document.getElementById('pathDisplay');
 
-        // ---- Инициализация рекорда ----
-        recordDisplay.textContent = record;
+        // ---- Отрисовка сцены ----
+        function renderScene(sceneId) {
+            const scene = story[sceneId];
+            if (!scene) return;
 
-        // ---- Рендер вопроса ----
-        function renderQuestion(index) {
-            const q = questions[index];
-            questionText.textContent = q.question;
-            // Очистка контейнера
-            optionsContainer.innerHTML = '';
-            // Добавляем кнопки вариантов
-            q.options.forEach((opt, i) => {
-                const btn = document.createElement('div');
-                btn.className = 'option-btn';
-                btn.dataset.index = i;
-                btn.innerHTML = `
-                    <span class="emoji-big">${opt.emoji}</span>
-                    <span class="label">${opt.label}</span>
+            // Обновляем заголовок, картинку, описание
+            sceneImage.textContent = scene.image || '❓';
+            sceneTitle.textContent = scene.title || '...';
+            sceneDesc.textContent = scene.desc || '';
+
+            // Эпизод и прогресс
+            episodeDisplay.textContent = episodeNumber;
+            const totalEpisodes = 6; // примерно, но мы покажем "?"
+            progressDisplay.textContent = `${Math.min(episodeNumber, totalEpisodes)} / ${totalEpisodes}+`;
+
+            // Путь
+            const pathNames = pathHistory.map(id => {
+                const s = story[id];
+                return s ? s.title.substring(0, 12) : id;
+            }).join(' → ');
+            pathDisplay.textContent = pathNames || 'Начало';
+
+            // Очищаем кнопки выбора
+            choicesContainer.innerHTML = '';
+            restartBtn.classList.add('hidden');
+
+            // Проверка, финал ли это
+            if (scene.isEnd) {
+                // Показываем финальный текст вместо выбора
+                const endDiv = document.createElement('div');
+                endDiv.style.width = '100%';
+                endDiv.style.textAlign = 'center';
+                endDiv.style.marginTop = '16px';
+                endDiv.style.padding = '20px';
+                endDiv.style.background = 'rgba(255,215,0,0.1)';
+                endDiv.style.borderRadius = '24px';
+                endDiv.style.border = '1px solid rgba(255,215,0,0.3)';
+                endDiv.innerHTML = `
+                    <div style="font-size: 3rem; margin-bottom: 8px;">${scene.image || '🎯'}</div>
+                    <div style="color: #ffe484; font-weight: 600; font-size: 1.3rem;">${scene.endText || 'Конец!'}</div>
                 `;
-                btn.addEventListener('click', () => handleOptionClick(i));
-                optionsContainer.appendChild(btn);
-            });
+                choicesContainer.appendChild(endDiv);
 
-            // Сброс обратной связи
-            memeEmoji.textContent = '🤔';
-            memeText.textContent = 'Выбери вариант';
-            resultDetail.textContent = '';
-            // Убираем классы с опций
-            document.querySelectorAll('.option-btn').forEach(b => {
-                b.classList.remove('correct', 'wrong', 'disabled');
-            });
-
-            // Обновляем счёт и прогресс
-            scoreDisplay.textContent = score;
-            progressDisplay.textContent = `${index + 1} / ${questions.length}`;
-            // Кнопка дальше скрыта/отключена
-            actionBtn.textContent = (index === questions.length - 1) ? '🏁 Результат' : 'Дальше ➜';
-            actionBtn.disabled = true;
-            answered = false;
-        }
-
-        // ---- Обработка клика по варианту ----
-        function handleOptionClick(selectedIndex) {
-            if (answered) return;
-            const q = questions[currentIndex];
-            const isCorrect = (selectedIndex === q.correct);
-
-            // Подсвечиваем правильный и выбранный
-            const btns = document.querySelectorAll('.option-btn');
-            btns.forEach((btn, i) => {
-                btn.classList.add('disabled');
-                if (i === q.correct) btn.classList.add('correct');
-                if (i === selectedIndex && !isCorrect) btn.classList.add('wrong');
-            });
-
-            // Обновляем счёт
-            if (isCorrect) {
-                score += 1;
-                scoreDisplay.textContent = score;
-                // анимация (звук не добавляем)
+                // Показываем кнопку перезапуска
+                restartBtn.classList.remove('hidden');
+                restartBtn.textContent = '🔄 Начать заново';
+                return;
             }
 
-            // Показываем мем-ответ
-            memeEmoji.textContent = q.memeEmoji;
-            memeText.textContent = q.memeText;
-            resultDetail.textContent = (isCorrect ? '✅ Правильно! ' : '❌ Неправильно. ') + q.detail;
-
-            answered = true;
-            actionBtn.disabled = false;
-
-            // Проверка рекорда
-            if (score > record) {
-                record = score;
-                localStorage.setItem('memeQuizRecord', String(record));
-                recordDisplay.textContent = record;
-            }
-        }
-
-        // ---- Действие по кнопке (дальше / результат) ----
-        function onAction() {
-            if (actionBtn.disabled) return;
-
-            if (currentIndex < questions.length - 1) {
-                // Переход к следующему вопросу
-                currentIndex++;
-                renderQuestion(currentIndex);
+            // Если есть выборы — создаём кнопки
+            if (scene.choices && scene.choices.length > 0) {
+                scene.choices.forEach((choice, index) => {
+                    const btn = document.createElement('div');
+                    btn.className = 'choice-btn';
+                    btn.innerHTML = `
+                        <span class="choice-emoji">${choice.emoji || '🔹'}</span>
+                        <span class="choice-label">${choice.label}</span>
+                    `;
+                    btn.addEventListener('click', () => {
+                        // Переход к следующей сцене
+                        const nextId = choice.next;
+                        if (nextId && story[nextId]) {
+                            // Добавляем в историю
+                            pathHistory.push(nextId);
+                            episodeNumber++;
+                            renderScene(nextId);
+                            // прокручиваем вверх
+                            document.getElementById('app').scrollIntoView({ behavior: 'smooth' });
+                        } else {
+                            alert('Ошибка: нет такой сцены!');
+                        }
+                    });
+                    choicesContainer.appendChild(btn);
+                });
             } else {
-                // Конец игры
-                showFinalResult();
+                // Если нет выборов и не финал — возможно, надо показать что-то
+                // Но по логике таких не должно быть
+                const msg = document.createElement('div');
+                msg.textContent = 'Дальше пока ничего...';
+                msg.style.color = '#fff';
+                choicesContainer.appendChild(msg);
+                // покажем рестарт
+                restartBtn.classList.remove('hidden');
+                restartBtn.textContent = '🔄 Начать заново';
             }
         }
 
-        // ---- Финал ----
-        function showFinalResult() {
-            questionText.textContent = '🎉 Викторина окончена!';
-            optionsContainer.innerHTML = '';
-            const total = questions.length;
-            const percent = Math.round((score / total) * 100);
-            let emoji = '';
-            let comment = '';
-            if (percent === 100) { emoji = '🏆'; comment = 'Ты мем-гений!'; }
-            else if (percent >= 70) { emoji = '🤩'; comment = 'Хороший уровень мем-культуры!'; }
-            else if (percent >= 40) { emoji = '🙃'; comment = 'Неплохо, но мемы — сила!'; }
-            else { emoji = '😅'; comment = 'Пора подтянуть знания мемов!'; }
-
-            memeEmoji.textContent = emoji;
-            memeText.textContent = `${comment} Твой счёт: ${score} из ${total}`;
-            resultDetail.textContent = `⭐ Рекорд: ${record}`;
-
-            // Кнопка "Сыграть снова"
-            actionBtn.textContent = '🔄 Сыграть снова';
-            actionBtn.disabled = false;
-            actionBtn.className = 'btn-next restart-btn';
-            // Убираем старые обработчики
-            actionBtn.onclick = function() {
-                // Перезапуск
-                currentIndex = 0;
-                score = 0;
-                answered = false;
-                actionBtn.className = 'btn-next';
-                actionBtn.onclick = onAction;
-                renderQuestion(0);
-            };
-            progressDisplay.textContent = `🏁 Финиш`;
+        // ---- Перезапуск ----
+        function restartGame() {
+            currentSceneId = 'start';
+            episodeNumber = 1;
+            pathHistory = ['start'];
+            renderScene('start');
+            // прячем кнопку рестарта, если она видна
+            restartBtn.classList.add('hidden');
         }
 
-        // ---- Старт игры ----
-        renderQuestion(0);
-        actionBtn.addEventListener('click', onAction);
+        // ---- Обработчик на рестарт ----
+        restartBtn.addEventListener('click', restartGame);
 
+        // ---- Инициализация ----
+        renderScene('start');
     })();
 </script>
 </body>
