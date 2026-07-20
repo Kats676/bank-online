@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Игра на реакцию</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>😂 Мем-викторина</title>
     <style>
         * {
-            box-sizing: border-box;
             margin: 0;
-            user-select: none;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
@@ -16,372 +16,521 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(145deg, #0b2b3f, #1a4a62);
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            margin: 0;
+            background: radial-gradient(circle at 20% 30%, #1e2a36, #0b1219);
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
             padding: 16px;
         }
 
-        .game-container {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(8px);
-            border-radius: 40px;
-            padding: 30px 40px;
-            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6);
-            text-align: center;
-            max-width: 700px;
+        .game-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 30px 32px 36px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            max-width: 720px;
             width: 100%;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s;
         }
 
-        h1 {
-            color: #fff;
-            font-weight: 300;
-            letter-spacing: 2px;
-            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            margin-bottom: 12px;
-            font-size: 2.2rem;
-        }
-
-        .stats {
+        .header {
             display: flex;
             justify-content: space-between;
-            font-size: 1.5rem;
-            color: #d4edff;
-            background: rgba(0, 0, 0, 0.25);
-            padding: 12px 24px;
-            border-radius: 60px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            align-items: center;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .stats span {
-            font-weight: 600;
+        .header > div {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 6px 18px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .header span {
+            font-weight: 700;
             color: #ffe484;
         }
 
-        .game-field {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            background: radial-gradient(circle at 20% 30%, #264f66, #0d2b3a);
-            border-radius: 30px;
-            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
-            margin-bottom: 20px;
-            cursor: crosshair;
-            overflow: hidden;
-            border: 2px solid rgba(255, 255, 255, 0.15);
-            touch-action: none; /* для мобильных */
+        .question-area {
+            margin-top: 24px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
         }
 
-        .circle {
-            position: absolute;
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            background: radial-gradient(circle at 30% 30%, #ffb347, #e07c1f);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(255, 200, 100, 0.3);
+        .question-text {
+            font-size: 1.7rem;
+            color: #f0f9ff;
+            font-weight: 600;
+            line-height: 1.4;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 18px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
             cursor: pointer;
-            transition: transform 0.1s ease;
-            transform: scale(1);
-            will-change: transform, left, top;
+            transition: all 0.2s ease;
+            color: #d4e4f0;
+            font-size: 1rem;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
 
-        .circle:active {
-            transform: scale(0.85);
+        .option-btn .emoji-big {
+            font-size: 3.2rem;
+            line-height: 1.2;
         }
 
-        .circle.hidden {
-            display: none;
+        .option-btn .label {
+            font-size: 0.95rem;
+            opacity: 0.9;
         }
 
-        .btn {
+        .option-btn:hover:not(.disabled) {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 215, 100, 0.4);
+            transform: scale(1.02);
+        }
+
+        .option-btn.correct {
+            border-color: #6fcf97;
+            background: rgba(111, 207, 151, 0.2);
+            box-shadow: 0 0 20px rgba(111, 207, 151, 0.2);
+        }
+
+        .option-btn.wrong {
+            border-color: #f28b82;
+            background: rgba(242, 139, 130, 0.2);
+        }
+
+        .option-btn.disabled {
+            cursor: default;
+            opacity: 0.6;
+        }
+
+        .feedback {
+            margin-top: 24px;
+            padding: 16px 20px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.05);
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feedback .meme-display {
+            font-size: 4rem;
+            line-height: 1.2;
+        }
+
+        .feedback .meme-text {
+            font-size: 1.2rem;
+            color: #ffe484;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .feedback .result-detail {
+            color: #b0c4d9;
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        .btn-next {
+            margin-top: 20px;
+            padding: 14px 40px;
             background: #ffe484;
             border: none;
-            padding: 14px 44px;
             border-radius: 60px;
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: #1a3a4a;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a2a36;
             cursor: pointer;
+            transition: all 0.15s ease;
             box-shadow: 0 6px 0 #b38f3a;
-            transition: all 0.1s ease;
-            letter-spacing: 1px;
-            margin-top: 6px;
+            letter-spacing: 0.5px;
         }
 
-        .btn:active {
+        .btn-next:active {
             transform: translateY(6px);
             box-shadow: none;
         }
 
-        .btn:disabled {
-            opacity: 0.5;
+        .btn-next:disabled {
+            opacity: 0.4;
             transform: translateY(4px);
             box-shadow: none;
             pointer-events: none;
         }
 
-        .result-message {
-            font-size: 1.4rem;
+        .restart-btn {
+            background: #6c8c9c;
+            box-shadow: 0 6px 0 #3d5a66;
+            color: #fff;
+        }
+
+        .score-final {
+            font-size: 2.5rem;
             color: #ffe484;
-            margin-top: 16px;
-            min-height: 2.8rem;
-            font-weight: 500;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+            font-weight: 700;
+        }
+
+        .hidden {
+            display: none !important;
         }
 
         @media (max-width: 500px) {
-            .game-container {
-                padding: 20px;
-            }
-            h1 {
-                font-size: 1.6rem;
-            }
-            .stats {
-                font-size: 1.2rem;
-                padding: 8px 16px;
-            }
-            .circle {
-                width: 50px;
-                height: 50px;
-            }
+            .game-box { padding: 20px; }
+            .question-text { font-size: 1.3rem; }
+            .options-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .option-btn .emoji-big { font-size: 2.4rem; }
+            .option-btn .label { font-size: 0.8rem; }
+            .feedback .meme-display { font-size: 3rem; }
         }
     </style>
 </head>
 <body>
-
-<div class="game-container">
-    <h1>⚡ Кликер</h1>
-    <div class="stats">
-        <div>⏳ <span id="timerDisplay">30</span> с</div>
-        <div>🎯 <span id="scoreDisplay">0</span></div>
+<div class="game-box" id="app">
+    <div class="header">
+        <div>🏆 <span id="scoreDisplay">0</span></div>
+        <div>📌 <span id="progressDisplay">1 / 10</span></div>
+        <div>⭐ Рекорд: <span id="recordDisplay">0</span></div>
     </div>
 
-    <div class="game-field" id="gameField">
-        <!-- круги будут появляться здесь динамически -->
+    <!-- Вопрос -->
+    <div class="question-area">
+        <div class="question-text" id="questionText">Загрузка...</div>
     </div>
 
-    <button class="btn" id="startBtn">▶ Старт</button>
-    <div class="result-message" id="resultMsg"></div>
+    <!-- Варианты ответов -->
+    <div class="options-grid" id="optionsContainer"></div>
+
+    <!-- Обратная связь после ответа -->
+    <div class="feedback" id="feedbackArea">
+        <div class="meme-display" id="memeEmoji">🤔</div>
+        <div class="meme-text" id="memeText">Нажми на вариант</div>
+        <div class="result-detail" id="resultDetail"></div>
+    </div>
+
+    <!-- Кнопка "Дальше" / "Снова" -->
+    <button class="btn-next" id="actionBtn">Дальше ➜</button>
 </div>
 
 <script>
     (function() {
         "use strict";
 
-        // --- DOM-элементы ---
-        const field = document.getElementById('gameField');
-        const timerDisplay = document.getElementById('timerDisplay');
-        const scoreDisplay = document.getElementById('scoreDisplay');
-        const startBtn = document.getElementById('startBtn');
-        const resultMsg = document.getElementById('resultMsg');
+        // ---- Вопросы (10 штук) ----
+        const questions = [
+            {
+                question: "Какой мем лучше всего описывает утро понедельника?",
+                options: [
+                    { emoji: "🐱", label: "Кот, который не хочет вставать" },
+                    { emoji: "🤯", label: "Взрыв мозга от будильника" },
+                    { emoji: "☕", label: "Кофе — мой лучший друг" },
+                    { emoji: "😭", label: "Слёзы и молитвы" }
+                ],
+                correct: 0,
+                memeEmoji: "🐱",
+                memeText: "Кот — наш дух понедельника!",
+                detail: "Коты лучше всех понимают, что такое 'ещё пять минуточек'."
+            },
+            {
+                question: "Что ты чувствуешь, когда видишь зарплату?",
+                options: [
+                    { emoji: "😂", label: "Смех сквозь слёзы" },
+                    { emoji: "😱", label: "Шок и ужас" },
+                    { emoji: "🤡", label: "Я клоун" },
+                    { emoji: "🕊️", label: "Голубь мира" }
+                ],
+                correct: 2,
+                memeEmoji: "🤡",
+                memeText: "Мы все немного клоуны, когда смотрим на цифры.",
+                detail: "Зарплата — это шоу, где главный клоун — ты."
+            },
+            {
+                question: "Твой коллега рассказывает тебе скучный план на встрече. Твоя реакция?",
+                options: [
+                    { emoji: "😴", label: "Уже сплю" },
+                    { emoji: "🧐", label: "Делаю вид, что слушаю" },
+                    { emoji: "🙄", label: "Закатываю глаза" },
+                    { emoji: "🎧", label: "В наушниках своё" }
+                ],
+                correct: 1,
+                memeEmoji: "🧐",
+                memeText: "Я внимательно слушаю... или нет?",
+                detail: "Главное — сохранять серьёзное лицо."
+            },
+            {
+                question: "Что говоришь, когда не слышишь собеседника в шумном месте?",
+                options: [
+                    { emoji: "🗣️", label: "Громко переспрашиваешь" },
+                    { emoji: "🤷", label: "Пожимаешь плечами" },
+                    { emoji: "🙉", label: "Я обезьяна, не слышу" },
+                    { emoji: "💬", label: "Пишешь в мессенджере" }
+                ],
+                correct: 2,
+                memeEmoji: "🙉",
+                memeText: "Обезьяны — эксперты по игнорированию шума.",
+                detail: "Идеальный ответ, когда ничего не понятно."
+            },
+            {
+                question: "Какой мем подходит к фразе 'Я всё контролирую'?",
+                options: [
+                    { emoji: "🔥", label: "Пожарный с огнетушителем" },
+                    { emoji: "🐧", label: "Пингвин на айсберге" },
+                    { emoji: "🤖", label: "Робот с глюками" },
+                    { emoji: "🐴", label: "Конь в пальто" }
+                ],
+                correct: 0,
+                memeEmoji: "🔥",
+                memeText: "Это прекрасный контролируемый пожар!",
+                detail: "Когда всё идёт по плану... плану хаоса."
+            },
+            {
+                question: "Твой друг прислал длинное голосовое сообщение. Твои действия?",
+                options: [
+                    { emoji: "🎧", label: "Слушаю на скорости x2" },
+                    { emoji: "📝", label: "Прошу переписать текстом" },
+                    { emoji: "🙉", label: "Не открываю" },
+                    { emoji: "😈", label: "Отвечаю таким же" }
+                ],
+                correct: 3,
+                memeEmoji: "😈",
+                memeText: "Зло порождает зло!",
+                detail: "Теперь он поймёт, как это бесит."
+            },
+            {
+                question: "Что ты говоришь, когда кто-то спрашивает 'Что делаешь?'",
+                options: [
+                    { emoji: "🛋️", label: "Лежу на диване" },
+                    { emoji: "💻", label: "Работаю (на самом деле играю)" },
+                    { emoji: "🍕", label: "Ем пиццу" },
+                    { emoji: "🤫", label: "Секрет" }
+                ],
+                correct: 1,
+                memeEmoji: "💻",
+                memeText: "Работаю... с мемами.",
+                detail: "Главное — занять лицо делом."
+            },
+            {
+                question: "Какой мем отвечает на 'У тебя всё получится'?",
+                options: [
+                    { emoji: "😎", label: "Конечно, я гений" },
+                    { emoji: "🙃", label: "Перевёрнутый смайл" },
+                    { emoji: "🤞", label: "Пальцы скрещены" },
+                    { emoji: "🐢", label: "Черепаха спешит" }
+                ],
+                correct: 2,
+                memeEmoji: "🤞",
+                memeText: "Надежда умирает последней.",
+                detail: "Лучше перестраховаться."
+            },
+            {
+                question: "Ты на диете, но видишь пиццу. Твой внутренний голос?",
+                options: [
+                    { emoji: "🍕", label: "Одна кусочек не страшно" },
+                    { emoji: "😈", label: "Съешь всё" },
+                    { emoji: "🏋️", label: "Потом отходишь" },
+                    { emoji: "🤷", label: "Жизнь одна" }
+                ],
+                correct: 3,
+                memeEmoji: "🤷",
+                memeText: "Жизнь одна, а пицца — вечна.",
+                detail: "Диеты начинаются с понедельника."
+            },
+            {
+                question: "Финальный вопрос: Какой мем спасает в любой жизненной ситуации?",
+                options: [
+                    { emoji: "🐱", label: "Кот в шляпе" },
+                    { emoji: "😂", label: "Плачущий смех" },
+                    { emoji: "🤗", label: "Обнимашки" },
+                    { emoji: "🦄", label: "Единорог с радугой" }
+                ],
+                correct: 1,
+                memeEmoji: "😂",
+                memeText: "Смех — лучшее лекарство!",
+                detail: "Мемы лечат душу."
+            }
+        ];
 
-        // --- Параметры игры ---
-        const GAME_DURATION = 30;          // секунд
-        const CIRCLE_SIZE = 60;            // пикселей (совпадает с CSS)
-        const SPAWN_INTERVAL = 400;        // мс между появлением новых кругов
-        const MAX_CIRCLES = 5;             // максимум кругов на поле одновременно
-
-        // --- Состояние ---
+        // ---- Состояние ----
+        let currentIndex = 0;
         let score = 0;
-        let timeLeft = GAME_DURATION;
-        let gameActive = false;
-        let timerInterval = null;
-        let spawnInterval = null;
-        let circles = [];                 // массив DOM-элементов кругов
+        let record = parseInt(localStorage.getItem('memeQuizRecord')) || 0;
+        let answered = false;
 
-        // --- Вспомогательные функции ---
+        // DOM
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const progressDisplay = document.getElementById('progressDisplay');
+        const recordDisplay = document.getElementById('recordDisplay');
+        const memeEmoji = document.getElementById('memeEmoji');
+        const memeText = document.getElementById('memeText');
+        const resultDetail = document.getElementById('resultDetail');
+        const actionBtn = document.getElementById('actionBtn');
 
-        // Случайное целое число в диапазоне [min, max]
-        function randomInt(min, max) {
-            return Math.floor(Math.random() * (max - min + 1)) + min;
-        }
+        // ---- Инициализация рекорда ----
+        recordDisplay.textContent = record;
 
-        // Проверка, пересекается ли новый круг с уже существующими
-        function isOverlapping(x, y, size, existingCircles) {
-            const half = size / 2;
-            for (let el of existingCircles) {
-                const left = parseFloat(el.style.left);
-                const top = parseFloat(el.style.top);
-                // расстояние между центрами
-                const dx = (left + half) - (x + half);
-                const dy = (top + half) - (y + half);
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < size) return true; // перекрываются
-            }
-            return false;
-        }
+        // ---- Рендер вопроса ----
+        function renderQuestion(index) {
+            const q = questions[index];
+            questionText.textContent = q.question;
+            // Очистка контейнера
+            optionsContainer.innerHTML = '';
+            // Добавляем кнопки вариантов
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('div');
+                btn.className = 'option-btn';
+                btn.dataset.index = i;
+                btn.innerHTML = `
+                    <span class="emoji-big">${opt.emoji}</span>
+                    <span class="label">${opt.label}</span>
+                `;
+                btn.addEventListener('click', () => handleOptionClick(i));
+                optionsContainer.appendChild(btn);
+            });
 
-        // Создаёт новый круг в случайном месте (без пересечений)
-        function createCircle() {
-            const fieldRect = field.getBoundingClientRect();
-            // размер поля (в пикселях) с учётом padding (у нас нет padding, но border есть)
-            const fieldWidth = field.clientWidth;
-            const fieldHeight = field.clientHeight;
-            const size = CIRCLE_SIZE;
+            // Сброс обратной связи
+            memeEmoji.textContent = '🤔';
+            memeText.textContent = 'Выбери вариант';
+            resultDetail.textContent = '';
+            // Убираем классы с опций
+            document.querySelectorAll('.option-btn').forEach(b => {
+                b.classList.remove('correct', 'wrong', 'disabled');
+            });
 
-            let attempts = 0;
-            const maxAttempts = 100;
-            let x, y;
-
-            do {
-                x = randomInt(0, fieldWidth - size);
-                y = randomInt(0, fieldHeight - size);
-                attempts++;
-            } while (
-                attempts < maxAttempts &&
-                isOverlapping(x, y, size, circles)
-            );
-
-            if (attempts === maxAttempts) {
-                // если не удалось найти место, просто ставим в центр (как запасной вариант)
-                x = (fieldWidth - size) / 2;
-                y = (fieldHeight - size) / 2;
-            }
-
-            const circle = document.createElement('div');
-            circle.className = 'circle';
-            circle.style.left = x + 'px';
-            circle.style.top = y + 'px';
-            // случайный цвет
-            const hue = randomInt(0, 360);
-            circle.style.background = `
-                radial-gradient(circle at 30% 30%, hsl(${hue}, 90%, 70%), hsl(${hue}, 80%, 45%))
-            `;
-            circle.style.boxShadow = `
-                0 8px 20px rgba(0,0,0,0.5),
-                0 0 0 4px hsla(${hue}, 80%, 70%, 0.3)
-            `;
-            // обработчик клика
-            circle.addEventListener('click', onCircleClick);
-            return circle;
-        }
-
-        // Обработчик клика по кругу
-        function onCircleClick(e) {
-            if (!gameActive) return;
-            e.stopPropagation(); // чтобы не срабатывал клик по полю
-
-            const circle = e.currentTarget;
-            // удаляем круг из DOM и из массива
-            circle.remove();
-            const index = circles.indexOf(circle);
-            if (index !== -1) circles.splice(index, 1);
-
-            // увеличиваем счёт
-            score++;
+            // Обновляем счёт и прогресс
             scoreDisplay.textContent = score;
+            progressDisplay.textContent = `${index + 1} / ${questions.length}`;
+            // Кнопка дальше скрыта/отключена
+            actionBtn.textContent = (index === questions.length - 1) ? '🏁 Результат' : 'Дальше ➜';
+            actionBtn.disabled = true;
+            answered = false;
+        }
 
-            // сразу создаём новый круг (если игра активна)
-            if (gameActive) {
-                spawnCircle();
+        // ---- Обработка клика по варианту ----
+        function handleOptionClick(selectedIndex) {
+            if (answered) return;
+            const q = questions[currentIndex];
+            const isCorrect = (selectedIndex === q.correct);
+
+            // Подсвечиваем правильный и выбранный
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach((btn, i) => {
+                btn.classList.add('disabled');
+                if (i === q.correct) btn.classList.add('correct');
+                if (i === selectedIndex && !isCorrect) btn.classList.add('wrong');
+            });
+
+            // Обновляем счёт
+            if (isCorrect) {
+                score += 1;
+                scoreDisplay.textContent = score;
+                // анимация (звук не добавляем)
+            }
+
+            // Показываем мем-ответ
+            memeEmoji.textContent = q.memeEmoji;
+            memeText.textContent = q.memeText;
+            resultDetail.textContent = (isCorrect ? '✅ Правильно! ' : '❌ Неправильно. ') + q.detail;
+
+            answered = true;
+            actionBtn.disabled = false;
+
+            // Проверка рекорда
+            if (score > record) {
+                record = score;
+                localStorage.setItem('memeQuizRecord', String(record));
+                recordDisplay.textContent = record;
             }
         }
 
-        // Создаёт один круг и добавляет на поле
-        function spawnCircle() {
-            if (!gameActive) return;
-            // ограничиваем количество кругов
-            if (circles.length >= MAX_CIRCLES) return;
+        // ---- Действие по кнопке (дальше / результат) ----
+        function onAction() {
+            if (actionBtn.disabled) return;
 
-            const circle = createCircle();
-            field.appendChild(circle);
-            circles.push(circle);
-        }
-
-        // Обновление таймера (вызывается каждую секунду)
-        function updateTimer() {
-            timeLeft--;
-            timerDisplay.textContent = timeLeft;
-
-            if (timeLeft <= 0) {
-                endGame();
+            if (currentIndex < questions.length - 1) {
+                // Переход к следующему вопросу
+                currentIndex++;
+                renderQuestion(currentIndex);
+            } else {
+                // Конец игры
+                showFinalResult();
             }
         }
 
-        // Завершение игры
-        function endGame() {
-            if (!gameActive) return;
-            gameActive = false;
+        // ---- Финал ----
+        function showFinalResult() {
+            questionText.textContent = '🎉 Викторина окончена!';
+            optionsContainer.innerHTML = '';
+            const total = questions.length;
+            const percent = Math.round((score / total) * 100);
+            let emoji = '';
+            let comment = '';
+            if (percent === 100) { emoji = '🏆'; comment = 'Ты мем-гений!'; }
+            else if (percent >= 70) { emoji = '🤩'; comment = 'Хороший уровень мем-культуры!'; }
+            else if (percent >= 40) { emoji = '🙃'; comment = 'Неплохо, но мемы — сила!'; }
+            else { emoji = '😅'; comment = 'Пора подтянуть знания мемов!'; }
 
-            // Останавливаем интервалы
-            clearInterval(timerInterval);
-            clearInterval(spawnInterval);
-            timerInterval = null;
-            spawnInterval = null;
+            memeEmoji.textContent = emoji;
+            memeText.textContent = `${comment} Твой счёт: ${score} из ${total}`;
+            resultDetail.textContent = `⭐ Рекорд: ${record}`;
 
-            // Удаляем все круги
-            for (let c of circles) {
-                c.remove();
-            }
-            circles = [];
-
-            // Показываем результат
-            resultMsg.textContent = `🎉 Игра окончена! Твой счёт: ${score} очков.`;
-            startBtn.disabled = false;
-            startBtn.textContent = '🔄 Играть снова';
+            // Кнопка "Сыграть снова"
+            actionBtn.textContent = '🔄 Сыграть снова';
+            actionBtn.disabled = false;
+            actionBtn.className = 'btn-next restart-btn';
+            // Убираем старые обработчики
+            actionBtn.onclick = function() {
+                // Перезапуск
+                currentIndex = 0;
+                score = 0;
+                answered = false;
+                actionBtn.className = 'btn-next';
+                actionBtn.onclick = onAction;
+                renderQuestion(0);
+            };
+            progressDisplay.textContent = `🏁 Финиш`;
         }
 
-        // Запуск игры
-        function startGame() {
-            // Сброс состояния
-            if (timerInterval) clearInterval(timerInterval);
-            if (spawnInterval) clearInterval(spawnInterval);
+        // ---- Старт игры ----
+        renderQuestion(0);
+        actionBtn.addEventListener('click', onAction);
 
-            // Удаляем все старые круги
-            for (let c of circles) {
-                c.remove();
-            }
-            circles = [];
-
-            // Сброс переменных
-            score = 0;
-            timeLeft = GAME_DURATION;
-            gameActive = true;
-
-            timerDisplay.textContent = timeLeft;
-            scoreDisplay.textContent = score;
-            resultMsg.textContent = '';
-            startBtn.disabled = true;
-            startBtn.textContent = '⏳ Идёт игра...';
-
-            // Запускаем таймер
-            timerInterval = setInterval(updateTimer, 1000);
-
-            // Сразу спауним пару кругов
-            for (let i = 0; i < Math.min(3, MAX_CIRCLES); i++) {
-                spawnCircle();
-            }
-
-            // Регулярное появление новых кругов
-            spawnInterval = setInterval(() => {
-                if (gameActive) {
-                    // Добавляем один круг, если есть место
-                    if (circles.length < MAX_CIRCLES) {
-                        spawnCircle();
-                    }
-                    // Иногда добавляем второй, если мало кругов
-                    if (circles.length < 2) {
-                        spawnCircle();
-                    }
-                }
-            }, SPAWN_INTERVAL);
-        }
-
-        // --- Обработчик кнопки старта ---
-        startBtn.addEventListener('click', startGame);
-
-        // --- Дополнительно: клик по полю (для удобства на мобильных) ---
-        field.addEventListener('click', function(e) {
-            // Если кликнули по фону (не по кругу), можно ничего не делать
-            // или добавить бонус? Оставим пустым.
-        });
-
-        // --- Подсказка при загрузке ---
-        resultMsg.textContent = 'Нажми "Старт" и кликай по кружкам!';
     })();
 </script>
-
 </body>
 </html>
